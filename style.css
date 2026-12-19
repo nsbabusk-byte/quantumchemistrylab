@@ -25,3 +25,31 @@
 .hero-card span {
     display: block;
 }
+.hero-card {
+    padding: 18px;
+    text-align: left;
+}
+
+.hero-card img {
+    width: 100%;
+    height: 330px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    border-radius: 16px;
+}
+
+.hero-card p {
+    margin: 14px 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.hero-card strong {
+    display: inline;
+    margin-right: 4px;
+}
+
+.hero-card span {
+    display: inline;
+}
