@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PySCF Tutorial | Quantum Chemistry Lab</title>
+
+<meta name="description"
+content="PySCF tutorials for quantum chemistry researchers: Hartree-Fock, DFT, molecular orbitals, HOMO-LUMO gaps and preparation for quantum computing.">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+<div class="container nav">
+
+<a class="brand" href="index.html">
+<span>QCL</span>
+<div>
+<strong>Quantum Chemistry Lab</strong>
+<small>Quantum Computing • Computational Chemistry • Materials Science</small>
+</div>
+</a>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="quantum-chemistry.html">Quantum Computing</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="publications.html">Publications</a>
+<a href="teaching.html">Teaching</a>
+</nav>
+
+</div>
+
+</header>
+
+
+<main>
+
+<section class="hero">
+
+<div class="container">
+
+<p class="eyebrow">TUTORIAL 02 — CLASSICAL QUANTUM CHEMISTRY</p>
+
+<h1>PySCF</h1>
+
+<p class="lead">
+Practical electronic-structure calculations using the Python-based
+PySCF quantum chemistry package.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<h2>What is PySCF?</h2>
+
+<p>
+PySCF is an open-source Python-based quantum chemistry framework
+designed for molecular electronic-structure calculations.
+It provides methods such as Hartree–Fock, density functional theory,
+post-Hartree–Fock methods and many tools useful for preparing
+molecular problems for quantum computing.
+</p>
+
+<p>
+For quantum chemistry researchers, PySCF provides an important
+classical reference calculation before moving to quantum algorithms
+such as VQE and quantum equation-of-motion methods.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="section alt">
+
+<div class="container">
+
+<h2>Learning Path</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>01. Molecular Geometry</h3>
+<p>
+Define the atoms, coordinates, charge and spin of a molecule.
+</p>
+</div>
+
+<div class="card">
+<h3>02. Hartree–Fock</h3>
+<p>
+Perform a self-consistent-field calculation and obtain molecular
+orbital energies.
+</p>
+</div>
+
+<div class="card">
+<h3>03. DFT</h3>
+<p>
+Calculate electronic structure using density functional theory.
+</p>
+</div>
+
+<div class="card">
+<h3>04. HOMO–LUMO</h3>
+<p>
+Identify the frontier molecular orbitals and calculate their energy gap.
+</p>
+</div>
+
+<div class="card">
+<h3>05. Active Space</h3>
+<p>
+Select the chemically important orbitals for quantum-computing studies.
+</p>
+</div>
+
+<div class="card">
+<h3>06. Quantum Workflow</h3>
+<p>
+Use PySCF results as the starting point for Qiskit Nature and VQE.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<h2>Example 1 — Hartree–Fock Calculation</h2>
+
+<p>
+The following example calculates the Hartree–Fock energy of the
+hydrogen molecule.
+</p>
+
+<pre><code>
+from pyscf import gto
+from pyscf import scf
+
+mol = gto.M(
+    atom = '''
+    H 0.0 0.0 0.0
+    H 0.0 0.0 0.74
+    ''',
+    basis = 'sto-3g',
+    charge = 0,
+    spin = 0
+)
+
+mf = scf.RHF(mol)
+
+energy = mf.kernel()
+
+print("Hartree-Fock Energy =", energy)
+</code></pre>
+
+<p>
+The SCF procedure iteratively solves the Hartree–Fock equations until
+the electronic energy converges.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="section alt">
+
+<div class="container">
+
+<h2>Example 2 — Molecular Orbital Energies</h2>
+
+<p>
+PySCF provides the molecular orbital energies after the SCF calculation.
+</p>
+
+<pre><code>
+print("Molecular Orbital Energies:")
+
+for i, energy in enumerate(mf.mo_energy):
+    print(i + 1, energy)
+</code></pre>
+
+<p>
+These orbital energies can be used to identify occupied and virtual
+molecular orbitals.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<h2>Example 3 — HOMO and LUMO</h2>
+
+<p>
+The highest occupied molecular orbital (HOMO) and lowest unoccupied
+molecular orbital (LUMO) are important quantities in computational
+chemistry and materials science.
+</p>
+
+<pre><code>
+mo_energy = mf.mo_energy
+
+homo_index = mol.nelectron // 2 - 1
+lumo_index = homo_index + 1
+
+homo = mo_energy[homo_index]
+lumo = mo_energy[lumo_index]
+
+gap = lumo - homo
+
+print("HOMO =", homo, "Hartree")
+print("LUMO =", lumo, "Hartree")
+print("HOMO-LUMO Gap =", gap, "Hartree")
+print("HOMO-LUMO Gap =", gap * 27.211386, "eV")
+</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="section alt">
+
+<div class="container">
+
+<h2>Example 4 — DFT Calculation</h2>
+
+<p>
+PySCF can also perform density functional theory calculations.
+For example, a B3LYP calculation can be performed as follows.
+</p>
+
+<pre><code>
+from pyscf import dft
+
+mf_dft = dft.RKS(mol)
+
+mf_dft.xc = 'B3LYP'
+
+energy_dft = mf_dft.kernel()
+
+print("B3LYP Energy =", energy_dft)
+</code></pre>
+
+<p>
+The same molecular-orbital analysis can then be applied to the DFT
+calculation.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<h2>PySCF → Quantum Computing</h2>
+
+<p>
+A typical workflow for quantum chemistry research is:
+</p>
+
+<div class="workflow">
+
+<div>Molecule</div>
+<span>→</span>
+<div>Geometry</div>
+<span>→</span>
+<div>HF / DFT</div>
+<span>→</span>
+<div>Active Space</div>
+<span>→</span>
+<div>Hamiltonian</div>
+<span>→</span>
+<div>Qiskit Nature</div>
+<span>→</span>
+<div>VQE</div>
+
+</div>
+
+<p>
+PySCF therefore provides the classical electronic-structure foundation
+for many quantum-computing workflows.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="section alt">
+
+<div class="container">
+
+<h2>Recommended Practice</h2>
+
+<ul>
+<li>Start with H₂ using STO-3G.</li>
+<li>Calculate the Hartree–Fock energy.</li>
+<li>Print the molecular orbital energies.</li>
+<li>Determine HOMO and LUMO.</li>
+<li>Calculate the HOMO–LUMO gap.</li>
+<li>Repeat using DFT.</li>
+<li>Move the molecular Hamiltonian to Qiskit Nature.</li>
+<li>Perform a VQE calculation.</li>
+</ul>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<h2>Next Tutorial</h2>
+
+<div class="card">
+
+<h3>Qiskit Nature</h3>
+
+<p>
+Build molecular electronic-structure problems from PySCF and solve
+them using quantum algorithms such as VQE.
+</p>
+
+<a class="btn primary" href="tutorials.html">
+Back to Tutorials
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer class="site-footer">
+
+<div class="container">
+
+<p>
+Quantum Chemistry Lab — Prof. Nambury Surendra Babu
+</p>
+
+<p>
+Quantum Computing • Computational Chemistry • Materials Science
+</p>
+
+</div>
+
+</footer>
+
+</body>
+</html>
