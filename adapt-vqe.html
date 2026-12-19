@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ADAPT-VQE Tutorial | Quantum Chemistry Lab</title>
+
+<meta name="description"
+content="ADAPT-VQE for quantum chemistry: adaptive variational quantum eigensolver methods for molecular electronic structure.">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+<div class="container nav">
+
+<a href="index.html" class="brand">
+<div class="brand-mark">QCL</div>
+<div>
+<strong>Quantum Chemistry Lab</strong>
+<span>Quantum Computing • Computational Chemistry • Materials Science</span>
+</div>
+</a>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="quantum-chemistry.html">Quantum Computing</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="publications.html">Publications</a>
+<a href="teaching.html">Teaching</a>
+</nav>
+
+</div>
+</header>
+
+
+<main>
+
+<section class="hero">
+<div class="container">
+
+<div class="eyebrow">06 — ADAPTIVE QUANTUM ALGORITHMS</div>
+
+<h1>ADAPT-VQE<br>
+<span>for Quantum Chemistry.</span></h1>
+
+<p>
+An adaptive approach to constructing compact quantum circuits
+for molecular electronic-structure calculations.
+</p>
+
+</div>
+</section>
+
+
+<section class="container content">
+
+<h2>Why ADAPT-VQE?</h2>
+
+<p>
+The Variational Quantum Eigensolver (VQE) requires a parameterized
+quantum circuit, or ansatz, to represent the molecular wavefunction.
+The choice of ansatz strongly affects the accuracy, circuit depth,
+and computational cost.
+</p>
+
+<p>
+ADAPT-VQE addresses this problem by constructing the ansatz
+iteratively. Instead of selecting a complete circuit in advance,
+the algorithm adds operators according to their importance to the
+current wavefunction.
+</p>
+
+
+<div class="highlight">
+
+<strong>Key idea:</strong>
+
+<p>
+ADAPT-VQE builds the quantum circuit adaptively, adding the most
+important operators only when they are needed.
+</p>
+
+</div>
+
+
+<h2>From VQE to ADAPT-VQE</h2>
+
+<p>
+In conventional VQE, a fixed ansatz is selected before the
+optimization begins.
+</p>
+
+<p>
+For example, a hardware-efficient ansatz may contain several layers
+of single-qubit rotations and entangling gates.
+</p>
+
+<p>
+ADAPT-VQE follows a different strategy: the ansatz grows during
+the calculation.
+</p>
+
+
+<div class="workflow">
+
+<div class="workflow-step">
+<strong>01</strong>
+<span>Prepare Hartree–Fock state</span>
+</div>
+
+<div class="workflow-step">
+<strong>02</strong>
+<span>Choose operator pool</span>
+</div>
+
+<div class="workflow-step">
+<strong>03</strong>
+<span>Evaluate operator gradients</span>
+</div>
+
+<div class="workflow-step">
+<strong>04</strong>
+<span>Select important operator</span>
+</div>
+
+<div class="workflow-step">
+<strong>05</strong>
+<span>Add operator to ansatz</span>
+</div>
+
+<div class="workflow-step">
+<strong>06</strong>
+<span>Optimize parameters</span>
+</div>
+
+<div class="workflow-step">
+<strong>07</strong>
+<span>Check convergence</span>
+</div>
+
+<div class="workflow-step">
+<strong>08</strong>
+<span>Repeat if necessary</span>
+</div>
+
+</div>
+
+
+<h2>Operator pool</h2>
+
+<p>
+ADAPT-VQE begins with a predefined collection of excitation operators,
+often called an operator pool.
+</p>
+
+<p>
+For molecular electronic structure, the operators can be constructed
+from fermionic excitation operators and subsequently mapped to qubit
+operators.
+</p>
+
+<ul>
+<li>Single-excitation operators</li>
+<li>Double-excitation operators</li>
+<li>Fermionic excitation operators</li>
+<li>Pauli-string operators</li>
+<li>Problem-specific operators</li>
+</ul>
+
+
+<h2>Gradient-based operator selection</h2>
+
+<p>
+The algorithm evaluates how strongly each candidate operator would
+improve the current wavefunction.
+</p>
+
+<p>
+Conceptually, an operator is selected according to the magnitude
+of its energy gradient.
+</p>
+
+<div class="equation">
+g<sub>i</sub> =
+| ⟨Ψ(θ)| [H, A<sub>i</sub>] |Ψ(θ)⟩ |
+</div>
+
+<p>
+where <em>H</em> is the molecular Hamiltonian,
+<em>A<sub>i</sub></em> is a candidate operator, and
+|Ψ(θ)⟩ is the current variational state.
+</p>
+
+<p>
+The operator with the largest gradient is typically selected and
+added to the ansatz.
+</p>
+
+
+<h2>Adaptive ansatz construction</h2>
+
+<p>
+After an operator is selected, it is appended to the current
+ansatz. The variational parameters are then optimized again.
+</p>
+
+<div class="equation">
+|Ψ(θ)⟩ =
+e<sup>θ<sub>n</sub>A<sub>n</sub></sup>
+...
+e<sup>θ<sub>2</sub>A<sub>2</sub></sup>
+e<sup>θ<sub>1</sub>A<sub>1</sub></sup>
+|Ψ<sub>HF</sub>⟩
+</div>
+
+<p>
+The ansatz therefore grows according to the electronic structure
+of the molecule rather than according to a predetermined circuit
+depth.
+</p>
+
+
+<h2>Stopping criterion</h2>
+
+<p>
+The adaptive procedure continues until the remaining operators
+have sufficiently small gradients or another convergence criterion
+is reached.
+</p>
+
+<div class="highlight">
+
+<strong>Typical convergence concept:</strong>
+
+<p>
+If the norm of the gradient vector becomes smaller than a chosen
+threshold, the adaptive optimization can be terminated.
+</p>
+
+</div>
+
+
+<h2>Why compact ansätze matter</h2>
+
+<p>
+Quantum computers are currently constrained by the number of
+available qubits, circuit depth, gate fidelity and coherence.
+</p>
+
+<p>
+A compact ansatz can therefore be advantageous because unnecessary
+operators and gates may be avoided.
+</p>
+
+<ul>
+<li>Reduced circuit depth</li>
+<li>Fewer variational parameters</li>
+<li>Problem-adapted wavefunctions</li>
+<li>Potentially improved resource efficiency</li>
+<li>Better connection to molecular electronic structure</li>
+</ul>
+
+
+<h2>ADAPT-VQE for molecular chemistry</h2>
+
+<p>
+A typical molecular workflow begins with a classical electronic
+structure calculation. The molecular orbitals define an active
+space, from which the electronic Hamiltonian is constructed.
+</p>
+
+<p>
+The Hamiltonian is then mapped to qubits and used in the
+ADAPT-VQE calculation.
+</p>
+
+
+<div class="highlight">
+
+<strong>Classical chemistry → adaptive quantum chemistry</strong>
+
+<p>
+Molecule → Geometry → HF/DFT → Active Space →
+Hamiltonian → Qubit Mapping → ADAPT-VQE →
+Ground-State Energy
+</p>
+
+</div>
+
+
+<h2>ADAPT-VQE and electron correlation</h2>
+
+<p>
+Hartree–Fock provides a single-determinant reference state and
+does not fully describe electron correlation.
+</p>
+
+<p>
+Variational quantum algorithms can introduce correlation through
+many-body operators acting on the reference state.
+</p>
+
+<p>
+ADAPT-VQE attempts to introduce the most relevant operators
+progressively, providing a chemically motivated route toward a
+correlated electronic wavefunction.
+</p>
+
+
+<h2>ADAPT-VQE compared with conventional VQE</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Feature</th>
+<th>Conventional VQE</th>
+<th>ADAPT-VQE</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>Ansatz</td>
+<td>Usually fixed</td>
+<td>Built adaptively</td>
+</tr>
+
+<tr>
+<td>Operator selection</td>
+<td>Predetermined</td>
+<td>Gradient-based</td>
+</tr>
+
+<tr>
+<td>Parameters</td>
+<td>Defined by circuit</td>
+<td>Added progressively</td>
+</tr>
+
+<tr>
+<td>Circuit structure</td>
+<td>Predefined</td>
+<td>Problem dependent</td>
+</tr>
+
+<tr>
+<td>Goal</td>
+<td>Variational energy minimization</td>
+<td>Compact correlated wavefunction</td>
+</tr>
+
+</tbody>
+
+</table>
+
+
+<h2>ADAPT-VQE and excited-state calculations</h2>
+
+<p>
+ADAPT-VQE is primarily a ground-state algorithm, but the adaptive
+ground-state wavefunction can serve as an important starting point
+for excited-state methods.
+</p>
+
+<p>
+This creates a natural connection with the excited-state methods
+studied in this laboratory.
+</p>
+
+<div class="highlight">
+
+<strong>Possible workflow:</strong>
+
+<p>
+ADAPT-VQE → optimized ground state → qEOM / QSE →
+excited-state energies
+</p>
+
+</div>
+
+
+<h2>Applications to materials chemistry</h2>
+
+<p>
+Adaptive quantum algorithms may eventually become useful for
+molecular systems relevant to advanced materials and photovoltaic
+research.
+</p>
+
+<ul>
+<li>Donor–acceptor organic molecules</li>
+<li>Organic photovoltaic materials</li>
+<li>Charge-transfer systems</li>
+<li>Conjugated molecular systems</li>
+<li>Photochemical materials</li>
+<li>Perovskite-related molecular models</li>
+</ul>
+
+
+<h2>Software tools</h2>
+
+<div class="software-grid">
+
+<div>
+<strong>PySCF</strong>
+<span>Hartree–Fock and DFT calculations</span>
+</div>
+
+<div>
+<strong>Qiskit Nature</strong>
+<span>Molecular Hamiltonians and mappings</span>
+</div>
+
+<div>
+<strong>Qiskit Algorithms</strong>
+<span>Variational quantum algorithms</span>
+</div>
+
+<div>
+<strong>PennyLane</strong>
+<span>Adaptive and differentiable quantum workflows</span>
+</div>
+
+</div>
+
+
+<h2>Learning sequence</h2>
+
+<ol>
+<li>Quantum mechanics fundamentals</li>
+<li>Hartree–Fock theory</li>
+<li>Second quantization</li>
+<li>Fermion-to-qubit mappings</li>
+<li>VQE</li>
+<li>qEOM</li>
+<li>ADAPT-VQE</li>
+<li>Quantum Subspace Expansion</li>
+<li>EOM-VQE</li>
+<li>Applications to molecular materials</li>
+</ol>
+
+
+<h2>Research perspective</h2>
+
+<p>
+The long-term goal is not simply to run quantum algorithms, but
+to understand how quantum algorithms can address chemically
+meaningful electronic-structure problems.
+</p>
+
+<p>
+For quantum chemistry researchers, ADAPT-VQE provides an important
+bridge between traditional wavefunction theory and emerging
+quantum-computing approaches.
+</p>
+
+<div class="highlight">
+
+<p>
+<strong>Quantum chemistry workflow:</strong><br>
+Hartree–Fock → Correlation → VQE → ADAPT-VQE →
+qEOM → Excited States → Molecular Properties
+</p>
+
+</div>
+
+
+<h2>Next tutorial</h2>
+
+<p>
+The next tutorial will introduce <strong>Quantum Subspace Expansion
+(QSE)</strong> and its role in extracting excited-state information
+from a variational quantum state.
+</p>
+
+</section>
+
+</main>
+
+
+<footer>
+<div class="container">
+
+<p>
+Quantum Chemistry Lab — Prof. Nambury Surendra Babu
+</p>
+
+<p>
+Quantum Computing • Computational Chemistry • Materials Science
+</p>
+
+</div>
+</footer>
+
+</body>
+</html>
