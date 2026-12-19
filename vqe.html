@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VQE for Chemistry | Quantum Chemistry Lab</title>
+
+<meta name="description"
+content="A practical introduction to the Variational Quantum Eigensolver (VQE) for molecular electronic-structure calculations.">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+<div class="container nav">
+
+<a class="brand" href="index.html">
+<span>QCL</span>
+<div>
+<strong>Quantum Chemistry Lab</strong>
+<small>Quantum Computing • Computational Chemistry • Materials Science</small>
+</div>
+</a>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="quantum-chemistry.html">Quantum Computing</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="#">Publications</a>
+<a href="#">Teaching</a>
+</nav>
+
+</div>
+
+</header>
+
+
+<main>
+
+<section class="hero">
+
+<div class="container">
+
+<div class="eyebrow">04 — VQE</div>
+
+<h1>Variational Quantum<br>
+<span> Eigensolver for Chemistry.</span></h1>
+
+<p>
+A practical introduction to using VQE to calculate molecular
+ground-state energies on quantum computers.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="container content">
+
+<h2>What is VQE?</h2>
+
+<p>
+The <strong>Variational Quantum Eigensolver (VQE)</strong> is a
+hybrid quantum-classical algorithm designed to calculate the
+ground-state energy of molecular systems.
+</p>
+
+<p>
+VQE is particularly important for quantum chemistry because it
+combines a quantum computer, which prepares and measures quantum
+states, with a classical optimizer that adjusts the parameters of
+the quantum circuit.
+</p>
+
+
+<h2>The basic idea</h2>
+
+<div class="card">
+
+<p>
+The electronic structure problem can be written as an eigenvalue
+problem:
+</p>
+
+<p style="font-size:1.3rem;">
+<strong>H |ψ⟩ = E |ψ⟩</strong>
+</p>
+
+<p>
+where <strong>H</strong> is the molecular Hamiltonian,
+<strong>|ψ⟩</strong> is the electronic wavefunction, and
+<strong>E</strong> is the corresponding energy.
+</p>
+
+</div>
+
+
+<h2>VQE workflow for molecular chemistry</h2>
+
+<div class="grid">
+
+<article class="card">
+<div class="number">01</div>
+<h3>Molecular Geometry</h3>
+<p>
+Define the molecular structure and atomic coordinates.
+</p>
+</article>
+
+<article class="card">
+<div class="number">02</div>
+<h3>Hartree–Fock</h3>
+<p>
+Perform a classical electronic-structure calculation to obtain
+the reference state and molecular orbitals.
+</p>
+</article>
+
+<article class="card">
+<div class="number">03</div>
+<h3>Active Space</h3>
+<p>
+Select the chemically important electrons and molecular orbitals
+for the quantum calculation.
+</p>
+</article>
+
+<article class="card">
+<div class="number">04</div>
+<h3>Hamiltonian</h3>
+<p>
+Construct the second-quantized electronic Hamiltonian for the
+molecular system.
+</p>
+</article>
+
+<article class="card">
+<div class="number">05</div>
+<h3>Qubit Mapping</h3>
+<p>
+Transform the fermionic Hamiltonian into a qubit Hamiltonian using
+methods such as Jordan–Wigner or Bravyi–Kitaev mapping.
+</p>
+</article>
+
+<article class="card">
+<div class="number">06</div>
+<h3>Ansatz</h3>
+<p>
+Prepare a parameterized quantum state representing an approximate
+molecular wavefunction.
+</p>
+</article>
+
+<article class="card">
+<div class="number">07</div>
+<h3>Measurement</h3>
+<p>
+Measure the expectation value of the Hamiltonian on the quantum
+computer.
+</p>
+</article>
+
+<article class="card">
+<div class="number">08</div>
+<h3>Classical Optimization</h3>
+<p>
+A classical optimizer updates the circuit parameters until the
+energy reaches a minimum.
+</p>
+</article>
+
+</div>
+
+
+<h2>The VQE energy expression</h2>
+
+<div class="card">
+
+<p>
+For a parameterized quantum state
+<strong>|ψ(θ)⟩</strong>, VQE evaluates the expectation value:
+</p>
+
+<p style="font-size:1.3rem;">
+<strong>
+E(θ) = ⟨ψ(θ)|H|ψ(θ)⟩
+</strong>
+</p>
+
+<p>
+The classical optimizer searches for the parameters
+<strong>θ</strong> that minimize this energy.
+</p>
+
+</div>
+
+
+<h2>Hybrid quantum-classical loop</h2>
+
+<div class="card">
+
+<p><strong>1.</strong> Choose initial circuit parameters.</p>
+
+<p><strong>2.</strong> Prepare the quantum state.</p>
+
+<p><strong>3.</strong> Measure the Hamiltonian expectation value.</p>
+
+<p><strong>4.</strong> Send the energy to the classical optimizer.</p>
+
+<p><strong>5.</strong> Update the circuit parameters.</p>
+
+<p><strong>6.</strong> Repeat until convergence.</p>
+
+</div>
+
+
+<h2>VQE with Qiskit Nature</h2>
+
+<p>
+Qiskit Nature provides a framework for connecting molecular
+electronic-structure calculations with quantum algorithms.
+</p>
+
+<p>
+A typical workflow uses <strong>PySCF</strong> to perform the
+classical molecular calculation and <strong>Qiskit Nature</strong>
+to construct the electronic structure problem and map it to a
+qubit Hamiltonian.
+</p>
+
+
+<div class="card">
+
+<h3>Typical software workflow</h3>
+
+<p>
+<strong>PySCF</strong>
+→ molecular geometry and Hartree–Fock calculation
+</p>
+
+<p>
+<strong>Qiskit Nature</strong>
+→ electronic structure problem
+</p>
+
+<p>
+<strong>Active Space</strong>
+→ reduce the molecular problem
+</p>
+
+<p>
+<strong>Jordan–Wigner / Bravyi–Kitaev</strong>
+→ fermion-to-qubit mapping
+</p>
+
+<p>
+<strong>VQE</strong>
+→ ground-state energy
+</p>
+
+</div>
+
+
+<h2>Example: H₂ molecule</h2>
+
+<p>
+The hydrogen molecule is one of the simplest systems for learning
+VQE in quantum chemistry.
+</p>
+
+<p>
+The workflow is:
+</p>
+
+<ul>
+<li>Define the H₂ geometry.</li>
+<li>Run a Hartree–Fock calculation.</li>
+<li>Construct the electronic Hamiltonian.</li>
+<li>Map the Hamiltonian to qubits.</li>
+<li>Prepare a variational quantum state.</li>
+<li>Run VQE.</li>
+<li>Obtain the ground-state electronic energy.</li>
+</ul>
+
+
+<h2>Why VQE is important for chemistry</h2>
+
+<div class="grid">
+
+<article class="card">
+<h3>Ground-State Energies</h3>
+<p>
+VQE provides a route to calculating molecular ground-state
+energies using quantum circuits.
+</p>
+</article>
+
+<article class="card">
+<h3>Electronic Structure</h3>
+<p>
+The method provides a framework for studying molecular electronic
+structure using quantum processors.
+</p>
+</article>
+
+<article class="card">
+<h3>Active-Space Chemistry</h3>
+<p>
+Active-space methods allow chemically important orbitals to be
+treated with a quantum algorithm while reducing computational cost.
+</p>
+</article>
+
+<article class="card">
+<h3>Future Quantum Chemistry</h3>
+<p>
+VQE is one of the important starting points for developing
+quantum algorithms for molecular and materials chemistry.
+</p>
+</article>
+
+</div>
+
+
+<h2>From VQE to excited states</h2>
+
+<p>
+VQE primarily targets the molecular ground state. To investigate
+excited-state electronic properties, additional quantum algorithms
+can be combined with the VQE ground-state calculation.
+</p>
+
+<p>
+Important approaches include:
+</p>
+
+<ul>
+<li>Quantum Equation-of-Motion (qEOM)</li>
+<li>Quantum Subspace Expansion (QSE)</li>
+<li>EOM-VQE</li>
+<li>ADAPT-VQE</li>
+</ul>
+
+
+<div class="card">
+
+<h3>Next tutorial</h3>
+
+<p>
+<strong>05 — Excited-State Quantum Chemistry</strong>
+</p>
+
+<p>
+Learn how qEOM and related quantum algorithms can be used to
+calculate molecular excitation energies and excited electronic
+states.
+</p>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+<div class="container">
+
+<p>
+Quantum Chemistry Lab — Prof. Nambury Surendra Babu
+</p>
+
+<p>
+Quantum Computing • Computational Chemistry • Materials Science
+</p>
+
+</div>
+
+</footer>
+
+</body>
+</html>
