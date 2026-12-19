@@ -3,86 +3,272 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Tutorials | Quantum Chemistry Lab</title>
-<meta name="description" content="Tutorials on quantum computing for chemistry, PySCF, Qiskit Nature, VQE and excited-state quantum chemistry.">
+
+<meta name="description" content="Tutorials in quantum computing for chemistry, PySCF and Qiskit Nature.">
+
 <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header class="site-header">
-  <div class="container nav">
-    <a class="brand" href="index.html">
-      <span>QCL</span>
-      <div>
-        <strong>Quantum Chemistry Lab</strong>
-        <small>Quantum Computing • Computational Chemistry • Materials Science</small>
-      </div>
-    </a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="index.html#research">Research</a>
-      <a href="index.html#quantum">Quantum Computing</a>
-      <a href="tutorials.html">Tutorials</a>
-      <a href="index.html#publications">Publications</a>
-      <a href="index.html#teaching">Teaching</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-  </div>
+<div class="container nav">
+
+<a class="brand" href="index.html">
+<span>QCL</span>
+<div>
+<strong>Quantum Chemistry Lab</strong>
+<small>Quantum Computing • Computational Chemistry • Materials Science</small>
+</div>
+</a>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="index.html#research">Research</a>
+<a href="index.html#quantum">Quantum Computing</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="index.html#publications">Publications</a>
+<a href="index.html#teaching">Teaching</a>
+</nav>
+
+</div>
 </header>
 
 <main>
+
 <section class="hero">
-  <div class="container">
-    <p class="eyebrow">LEARNING • COMPUTATION • QUANTUM CHEMISTRY</p>
-    <h1>Quantum Computing<br><span>for Chemistry.</span></h1>
-    <p class="lead">Step-by-step tutorials connecting quantum mechanics, Hartree–Fock, PySCF, Qiskit Nature, VQE and excited-state quantum chemistry.</p>
-  </div>
+<div class="container">
+
+<p class="eyebrow">QUANTUM CHEMISTRY LAB</p>
+
+<h1>Quantum Computing<br><em>for Chemistry.</em></h1>
+
+<p class="lead">
+Step-by-step tutorials for chemistry researchers moving from
+conventional electronic-structure calculations to quantum computing.
+</p>
+
+</div>
 </section>
 
+
 <section class="section">
+
 <div class="container">
-<h2>Learning Path</h2>
-<p class="section-intro">A structured pathway for chemistry researchers who want to move from conventional electronic-structure calculations to quantum computing.</p>
+
+<p class="eyebrow">01 — LEARNING PATH</p>
+
+<h2>Quantum Computing for Chemistry</h2>
+
+<p>
+A practical pathway connecting quantum mechanics, Hartree–Fock
+electronic structure, molecular Hamiltonians and quantum algorithms.
+</p>
+
 
 <div class="cards">
-<article class="card"><h3>01. Quantum Mechanics Foundations</h3><p>Wavefunctions, the Schrödinger equation, operators, observables and molecular electronic structure.</p></article>
-<article class="card"><h3>02. Hartree–Fock</h3><p>Self-consistent-field theory, the Fock operator, molecular orbitals, HOMO/LUMO and electron correlation.</p></article>
-<article class="card"><h3>03. Second Quantization</h3><p>Creation and annihilation operators, fermionic states, one-electron and two-electron Hamiltonians.</p></article>
-<article class="card"><h3>04. Fermion-to-Qubit Mapping</h3><p>Jordan–Wigner and Bravyi–Kitaev transformations for converting molecular Hamiltonians into qubit Hamiltonians.</p></article>
-<article class="card"><h3>05. PySCF</h3><p>Molecular geometry, basis sets, Hartree–Fock, DFT, molecular orbital energies, HOMO–LUMO gaps and active spaces.</p></article>
-<article class="card"><h3>06. Qiskit Nature</h3><p>Electronic-structure problems, PySCFDriver, active-space transformations, qubit mappings, VQE and qEOM.</p></article>
-<article class="card"><h3>07. VQE for Chemistry</h3><p>Variational principles, ansätze, optimizers and practical ground-state energy calculations for molecules.</p></article>
-<article class="card"><h3>08. Excited-State Quantum Chemistry</h3><p>qEOM, Quantum Subspace Expansion (QSE), EOM-VQE and calculation of molecular excitation energies.</p></article>
-<article class="card"><h3>09. Complete Quantum Chemistry Workflow</h3><p>Molecule → Geometry → HF/DFT → Active Space → Hamiltonian → Qubit Mapping → VQE → qEOM → Electronic Properties.</p></article>
+
+<article class="card">
+
+<div class="number">01</div>
+
+<h3>Quantum Computing for Chemistry</h3>
+
+<p>
+Introduction to the concepts required for applying quantum computers
+to molecular electronic-structure problems.
+</p>
+
+<ul>
+<li>Qubits and quantum states</li>
+<li>Quantum gates and circuits</li>
+<li>Measurement</li>
+<li>Variational quantum algorithms</li>
+<li>Electronic structure on quantum computers</li>
+</ul>
+
+</article>
+
+
+<article class="card">
+
+<div class="number">02</div>
+
+<h3>PySCF</h3>
+
+<p>
+Learn how classical quantum chemistry calculations provide the
+foundation for quantum-computing workflows.
+</p>
+
+<ul>
+<li>Molecular geometry</li>
+<li>Hartree–Fock calculations</li>
+<li>DFT calculations</li>
+<li>MO energies</li>
+<li>HOMO–LUMO gaps</li>
+<li>Active-space preparation</li>
+</ul>
+
+</article>
+
+
+<article class="card">
+
+<div class="number">03</div>
+
+<h3>Qiskit Nature</h3>
+
+<p>
+Build molecular electronic-structure calculations using Qiskit Nature
+and connect classical chemistry with quantum algorithms.
+</p>
+
+<ul>
+<li>Electronic structure problems</li>
+<li>PySCF integration</li>
+<li>Active-space methods</li>
+<li>Fermion-to-qubit mapping</li>
+<li>Jordan–Wigner mapping</li>
+<li>VQE calculations</li>
+</ul>
+
+</article>
+
 </div>
+
 </div>
 </section>
 
-<section class="section">
-<div class="container">
-<h2>Core Tools</h2>
-<div class="cards">
-<article class="card"><h3>PySCF</h3><p>Classical electronic-structure calculations used to prepare and analyze molecular systems.</p></article>
-<article class="card"><h3>Qiskit Nature</h3><p>A framework for connecting molecular electronic structure with quantum algorithms and qubit Hamiltonians.</p></article>
-</div>
-</div>
-</section>
 
-<section class="section">
+<section class="section dark">
+
 <div class="container">
-<h2>From Chemistry to Quantum Computing</h2>
+
+<p class="eyebrow">02 — WORKFLOW</p>
+
+<h2>From Molecule to Quantum Computer</h2>
+
+<p>
+The tutorials follow a chemistry-first workflow.
+</p>
+
 <div class="workflow">
-<span>Molecule</span><span>→</span><span>HF / DFT</span><span>→</span><span>Active Space</span><span>→</span><span>Hamiltonian</span><span>→</span><span>Qubit Mapping</span><span>→</span><span>VQE</span><span>→</span><span>qEOM</span><span>→</span><span>Electronic Properties</span>
+
+<div>
+<strong>01</strong>
+<span>Molecule</span>
 </div>
+
+<div>
+<strong>02</strong>
+<span>PySCF</span>
+</div>
+
+<div>
+<strong>03</strong>
+<span>Hartree–Fock</span>
+</div>
+
+<div>
+<strong>04</strong>
+<span>Active Space</span>
+</div>
+
+<div>
+<strong>05</strong>
+<span>Qiskit Nature</span>
+</div>
+
+<div>
+<strong>06</strong>
+<span>Qubit Hamiltonian</span>
+</div>
+
+<div>
+<strong>07</strong>
+<span>VQE</span>
+</div>
+
+</div>
+
 </div>
 </section>
+
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">03 — RESEARCHER'S TOOLKIT</p>
+
+<h2>Recommended Tutorial Sequence</h2>
+
+<div class="list">
+
+<div>
+<strong>01. Quantum Computing Fundamentals</strong>
+<p>Understand qubits, gates, circuits and measurement from a chemistry perspective.</p>
+</div>
+
+<div>
+<strong>02. PySCF Molecular Calculations</strong>
+<p>Perform Hartree–Fock and DFT calculations and obtain molecular orbital energies.</p>
+</div>
+
+<div>
+<strong>03. Electronic Structure with Qiskit Nature</strong>
+<p>Convert molecular electronic-structure problems into quantum-computing problems.</p>
+</div>
+
+<div>
+<strong>04. VQE for Molecular Ground States</strong>
+<p>Use a variational quantum eigensolver to calculate molecular ground-state energies.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section class="section">
+
+<div class="container contact">
+
+<h2>Quantum Chemistry Lab</h2>
+
+<p>
+These tutorials are designed for chemistry researchers, students and
+materials scientists interested in learning quantum computing through
+real molecular electronic-structure problems.
+</p>
+
+<a class="btn primary" href="index.html">Back to Quantum Chemistry Lab</a>
+
+</div>
+
+</section>
+
 </main>
 
-<footer>
+
+<footer class="site-footer">
+
 <div class="container">
-<p><strong>Quantum Chemistry Lab</strong> — Prof. Nambury Surendra Babu</p>
-<p>Professor of Chemistry | University of Dodoma, Tanzania</p>
+
+<p>
+Quantum Chemistry Lab — Prof. Nambury Surendra Babu
+</p>
+
+<p>
+Quantum Computing • Computational Chemistry • Materials Science
+</p>
+
 </div>
+
 </footer>
 
 </body>
