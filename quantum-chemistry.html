@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quantum Computing for Chemistry | Quantum Chemistry Lab</title>
+
+<meta name="description" content="A chemistry-focused introduction to quantum computing, electronic structure, Hartree-Fock, molecular Hamiltonians, qubit mapping and VQE.">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+<div class="container nav">
+
+<a class="brand" href="index.html">
+<span>QCL</span>
+<div>
+<strong>Quantum Chemistry Lab</strong>
+<small>Quantum Computing • Computational Chemistry • Materials Science</small>
+</div>
+</a>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="index.html#research">Research</a>
+<a href="index.html#quantum">Quantum Computing</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="index.html#publications">Publications</a>
+<a href="index.html#teaching">Teaching</a>
+</nav>
+
+</div>
+
+</header>
+
+
+<main>
+
+
+<section class="hero">
+
+<div class="container">
+
+<p class="eyebrow">TUTORIAL 01</p>
+
+<h1>Quantum Computing<br><em>for Chemistry.</em></h1>
+
+<p class="lead">
+A chemistry-first introduction to quantum computing for molecular
+electronic-structure calculations.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">01 — WHY QUANTUM COMPUTING?</p>
+
+<h2>Why Quantum Computing in Chemistry?</h2>
+
+<p>
+Quantum chemistry describes the electronic structure of molecules
+using the principles of quantum mechanics. Classical computational
+chemistry methods such as Hartree–Fock and density functional theory
+have become essential tools for studying molecular systems.
+</p>
+
+<p>
+Quantum computing provides a different computational framework in
+which the quantum-mechanical nature of electrons can be represented
+directly using qubits and quantum circuits.
+</p>
+
+<p>
+For chemistry researchers, the goal is not to replace conventional
+quantum chemistry, but to understand how molecular electronic
+structure can be formulated and solved using quantum algorithms.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="section dark">
+
+<div class="container">
+
+<p class="eyebrow">02 — CHEMISTRY FOUNDATION</p>
+
+<h2>From Quantum Mechanics to Electronic Structure</h2>
+
+<p>
+Before applying quantum computing to chemistry, it is important to
+understand the electronic-structure problem.
+</p>
+
+<div class="cards">
+
+<article class="card">
+
+<div class="number">01</div>
+
+<h3>Many-Electron Hamiltonian</h3>
+
+<p>
+The molecular electronic Hamiltonian contains the kinetic energy of
+electrons, electron–nucleus attraction and electron–electron
+repulsion.
+</p>
+
+</article>
+
+
+<article class="card">
+
+<div class="number">02</div>
+
+<h3>Hartree–Fock</h3>
+
+<p>
+Hartree–Fock provides a mean-field description of the electronic
+structure and molecular orbitals that form an important starting point
+for quantum-computing calculations.
+</p>
+
+</article>
+
+
+<article class="card">
+
+<div class="number">03</div>
+
+<h3>Active Space</h3>
+
+<p>
+Only the chemically important orbitals are often selected for a
+quantum calculation in order to reduce the computational resources
+required.
+</p>
+
+</article>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">03 — SECOND QUANTIZATION</p>
+
+<h2>Representing Electrons</h2>
+
+<p>
+Electronic-structure calculations are conveniently expressed using
+second quantization. Creation and annihilation operators describe the
+occupation of molecular spin-orbitals.
+</p>
+
+<p>
+The electronic Hamiltonian can be written schematically as
+</p>
+
+<div class="equation">
+
+H = Σ<sub>pq</sub> h<sub>pq</sub> a<sub>p</sub><sup>†</sup>a<sub>q</sub>
++ 1/2 Σ<sub>pqrs</sub> h<sub>pqrs</sub>
+a<sub>p</sub><sup>†</sup>a<sub>q</sub><sup>†</sup>a<sub>r</sub>a<sub>s</sub>
+
+</div>
+
+<p>
+This representation provides the bridge between conventional quantum
+chemistry and quantum computing.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="section dark">
+
+<div class="container">
+
+<p class="eyebrow">04 — FERMIONS TO QUBITS</p>
+
+<h2>From Molecular Hamiltonian to Qubit Hamiltonian</h2>
+
+<p>
+Quantum computers operate using qubits rather than fermionic
+creation and annihilation operators. Therefore, the molecular
+Hamiltonian must be transformed into a qubit representation.
+</p>
+
+<div class="cards">
+
+<article class="card">
+
+<h3>Jordan–Wigner</h3>
+
+<p>
+Maps fermionic operators to Pauli operators using a direct occupation
+representation of spin-orbitals.
+</p>
+
+</article>
+
+
+<article class="card">
+
+<h3>Bravyi–Kitaev</h3>
+
+<p>
+Provides an alternative mapping that can reduce the length of
+fermionic operator strings for suitable systems.
+</p>
+
+</article>
+
+</div>
+
+<p class="workflow-title">Conceptual workflow</p>
+
+<div class="workflow">
+
+<div>
+<strong>01</strong>
+<span>Molecule</span>
+</div>
+
+<div>
+<strong>02</strong>
+<span>Electronic Hamiltonian</span>
+</div>
+
+<div>
+<strong>03</strong>
+<span>Fermionic Hamiltonian</span>
+</div>
+
+<div>
+<strong>04</strong>
+<span>Qubit Hamiltonian</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">05 — VQE</p>
+
+<h2>Variational Quantum Eigensolver</h2>
+
+<p>
+The Variational Quantum Eigensolver, or VQE, is one of the important
+quantum algorithms for molecular ground-state calculations.
+</p>
+
+<p>
+The basic idea is to prepare a parameterized quantum state and
+minimize the expectation value of the molecular Hamiltonian.
+</p>
+
+<div class="equation">
+
+E(θ) = ⟨ψ(θ)|H|ψ(θ)⟩
+
+</div>
+
+<p>
+According to the variational principle, the calculated energy provides
+an upper bound to the exact ground-state energy when the trial state
+belongs to the allowed variational space.
+</p>
+
+
+<div class="cards">
+
+<article class="card">
+
+<h3>Quantum Computer</h3>
+
+<ul>
+<li>Prepare quantum state</li>
+<li>Apply parameterized circuit</li>
+<li>Measure Pauli operators</li>
+<li>Evaluate energy</li>
+</ul>
+
+</article>
+
+
+<article class="card">
+
+<h3>Classical Optimizer</h3>
+
+<ul>
+<li>Receive energy</li>
+<li>Update parameters</li>
+<li>Repeat optimization</li>
+<li>Converge toward minimum energy</li>
+</ul>
+
+</article>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section dark">
+
+<div class="container">
+
+<p class="eyebrow">06 — COMPLETE WORKFLOW</p>
+
+<h2>Molecular Electronic Structure on a Quantum Computer</h2>
+
+<div class="workflow">
+
+<div>
+<strong>01</strong>
+<span>Molecular Geometry</span>
+</div>
+
+<div>
+<strong>02</strong>
+<span>PySCF / HF</span>
+</div>
+
+<div>
+<strong>03</strong>
+<span>Active Space</span>
+</div>
+
+<div>
+<strong>04</strong>
+<span>Qiskit Nature</span>
+</div>
+
+<div>
+<strong>05</strong>
+<span>Qubit Mapping</span>
+</div>
+
+<div>
+<strong>06</strong>
+<span>VQE</span>
+</div>
+
+</div>
+
+<p class="workflow-result">
+<strong>Result:</strong>
+Molecular ground-state electronic energy and other electronic
+properties can be obtained from the quantum-computing workflow.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">07 — NEXT STEP</p>
+
+<h2>Continue Learning</h2>
+
+<div class="cards">
+
+<article class="card">
+
+<h3>PySCF Tutorial</h3>
+
+<p>
+Learn how to perform molecular geometry, Hartree–Fock, DFT,
+molecular orbital and HOMO–LUMO calculations using PySCF.
+</p>
+
+<a class="btn primary" href="pyscf.html">
+PySCF Tutorial
+</a>
+
+</article>
+
+
+<article class="card">
+
+<h3>Qiskit Nature Tutorial</h3>
+
+<p>
+Learn how to convert molecular electronic-structure problems into
+qubit Hamiltonians and perform VQE calculations.
+</p>
+
+<a class="btn primary" href="qiskit-nature.html">
+Qiskit Nature Tutorial
+</a>
+
+</article>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container contact">
+
+<h2>Quantum Chemistry Lab</h2>
+
+<p>
+Developing a chemistry-first approach to quantum computing for
+molecular electronic structure and materials science.
+</p>
+
+<a class="btn primary" href="tutorials.html">
+Back to Tutorials
+</a>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<footer class="site-footer">
+
+<div class="container">
+
+<p>
+Quantum Chemistry Lab — Prof. Nambury Surendra Babu
+</p>
+
+<p>
+Quantum Computing • Computational Chemistry • Materials Science
+</p>
+
+</div>
+
+</footer>
+
+</body>
+
+</html>
