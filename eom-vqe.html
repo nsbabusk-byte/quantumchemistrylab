@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EOM-VQE Tutorial | Quantum Chemistry Lab</title>
+
+<meta name="description"
+content="Equation-of-Motion VQE (EOM-VQE) for quantum chemistry: ground states, excited states, excitation energies and molecular electronic structure.">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+<div class="container nav">
+
+<a href="index.html" class="brand">
+
+<div class="brand-mark">QCL</div>
+
+<div>
+<strong>Quantum Chemistry Lab</strong>
+<span>Quantum Computing • Computational Chemistry • Materials Science</span>
+</div>
+
+</a>
+
+
+<nav>
+
+<a href="index.html">Home</a>
+
+<a href="quantum-chemistry.html">Quantum Computing</a>
+
+<a href="tutorials.html">Tutorials</a>
+
+<a href="publications.html">Publications</a>
+
+<a href="teaching.html">Teaching</a>
+
+</nav>
+
+</div>
+
+</header>
+
+
+
+<main>
+
+
+<section class="hero">
+
+<div class="container">
+
+<div class="eyebrow">08 — EXCITED-STATE METHODS</div>
+
+<h1>
+Equation-of-Motion<br>
+<span>VQE for Chemistry.</span>
+</h1>
+
+<p>
+A practical introduction to Equation-of-Motion Variational
+Quantum Eigensolver (EOM-VQE) for molecular excited states
+and electronic excitation energies.
+</p>
+
+</div>
+
+</section>
+
+
+
+<section class="container content">
+
+
+<h2>What is EOM-VQE?</h2>
+
+<p>
+Equation-of-Motion Variational Quantum Eigensolver (EOM-VQE)
+is a quantum-classical approach for calculating excited-state
+properties using an optimized ground-state wavefunction as
+the reference state.
+</p>
+
+<p>
+The central idea is to first obtain an approximate molecular
+ground state with VQE and then determine excited states by
+applying excitation operators to that reference state.
+</p>
+
+
+<div class="highlight">
+
+<strong>Key idea:</strong>
+
+<p>
+VQE provides the optimized ground state. EOM-VQE uses this
+state as a reference and solves an equation-of-motion problem
+to obtain excitation energies and approximate excited states.
+</p>
+
+</div>
+
+
+
+<h2>Why study molecular excited states?</h2>
+
+<p>
+Many important chemical and materials processes involve
+electronically excited states rather than only the ground state.
+</p>
+
+<ul>
+
+<li>Electronic absorption</li>
+
+<li>Fluorescence and phosphorescence</li>
+
+<li>Photochemistry</li>
+
+<li>Charge transfer</li>
+
+<li>Exciton formation</li>
+
+<li>Photovoltaic energy conversion</li>
+
+<li>Excited-state reaction pathways</li>
+
+</ul>
+
+
+
+<h2>From VQE to EOM-VQE</h2>
+
+<p>
+The EOM-VQE workflow begins with a conventional electronic
+structure problem and proceeds through quantum state
+preparation and excited-state analysis.
+</p>
+
+
+<div class="workflow">
+
+<div class="workflow-step">
+
+<strong>01</strong>
+
+<span>Molecular geometry</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>02</strong>
+
+<span>Hartree–Fock calculation</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>03</strong>
+
+<span>Active-space selection</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>04</strong>
+
+<span>Qubit Hamiltonian</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>05</strong>
+
+<span>VQE ground state</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>06</strong>
+
+<span>Excitation operators</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>07</strong>
+
+<span>EOM eigenvalue problem</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>08</strong>
+
+<span>Excitation energies</span>
+
+</div>
+
+</div>
+
+
+
+<h2>Step 1 — Molecular Hamiltonian</h2>
+
+<p>
+The molecular electronic Hamiltonian is first written in
+second-quantized form:
+</p>
+
+<div class="equation">
+
+H =
+Σ<sub>pq</sub> h<sub>pq</sub> a<sub>p</sub><sup>†</sup>a<sub>q</sub>
++
+1/2 Σ<sub>pqrs</sub>
+h<sub>pqrs</sub>
+a<sub>p</sub><sup>†</sup>
+a<sub>q</sub><sup>†</sup>
+a<sub>s</sub>a<sub>r</sub>
+
+</div>
+
+<p>
+The fermionic Hamiltonian is then transformed into a qubit
+Hamiltonian using a mapping such as Jordan–Wigner or
+Bravyi–Kitaev.
+</p>
+
+
+
+<h2>Step 2 — VQE ground state</h2>
+
+<p>
+VQE prepares a parameterized quantum state:
+</p>
+
+<div class="equation">
+
+|Ψ(θ)⟩ = U(θ)|Ψ<sub>HF</sub>⟩
+
+</div>
+
+<p>
+The parameters are optimized by minimizing the expectation
+value of the molecular Hamiltonian:
+</p>
+
+<div class="equation">
+
+E<sub>0</sub>
+=
+min<sub>θ</sub>
+⟨Ψ(θ)|H|Ψ(θ)⟩
+
+</div>
+
+<p>
+After optimization, the resulting state is used as the
+reference state for the EOM calculation.
+</p>
+
+
+
+<h2>Step 3 — Excitation operators</h2>
+
+<p>
+An excitation operator is used to generate states outside the
+ground-state reference.
+</p>
+
+<p>
+The excited-state wavefunction can be represented schematically
+as:
+</p>
+
+<div class="equation">
+
+|Ψ<sub>k</sub>⟩ ≈ R<sub>k</sub>|Ψ<sub>0</sub>⟩
+
+</div>
+
+<p>
+where R<sub>k</sub> is an excitation operator and
+|Ψ<sub>0</sub>⟩ is the optimized VQE ground state.
+</p>
+
+
+
+<h2>Equation-of-motion principle</h2>
+
+<p>
+The equation-of-motion approach considers how an excitation
+operator behaves under the molecular Hamiltonian.
+</p>
+
+<div class="equation">
+
+[H, R<sub>k</sub>]|Ψ<sub>0</sub>⟩
+=
+ω<sub>k</sub>
+R<sub>k</sub>|Ψ<sub>0</sub>⟩
+
+</div>
+
+<p>
+Here, ω<sub>k</sub> represents the excitation energy of state
+k relative to the ground state.
+</p>
+
+
+<div class="highlight">
+
+<strong>Physical meaning:</strong>
+
+<p>
+The EOM eigenvalue ω<sub>k</sub> describes the energy required
+to move from the ground state to an excited electronic state.
+</p>
+
+</div>
+
+
+
+<h2>Matrix formulation</h2>
+
+<p>
+In practical calculations, the excitation problem can be
+expressed as a generalized eigenvalue problem.
+</p>
+
+<div class="equation">
+
+M X = ω S X
+
+</div>
+
+<p>
+The matrix M contains Hamiltonian-related response information,
+while S represents the overlap or metric of the selected
+excitation space.
+</p>
+
+<p>
+The eigenvalues provide approximations to the excitation
+energies.
+</p>
+
+
+
+<h2>Excitation energies</h2>
+
+<p>
+If E<sub>0</sub> is the ground-state energy and E<sub>k</sub>
+is an excited-state energy, the excitation energy is:
+</p>
+
+<div class="equation">
+
+ΔE<sub>k</sub> = E<sub>k</sub> − E<sub>0</sub>
+
+</div>
+
+<p>
+For comparison with experimental spectroscopy, excitation
+energies are commonly reported in electron volts (eV).
+</p>
+
+<div class="equation">
+
+ΔE(eV) = ΔE(Hartree) × 27.2114
+
+</div>
+
+
+
+<h2>Excited-state workflow</h2>
+
+<div class="workflow">
+
+<div class="workflow-step">
+
+<strong>GROUND</strong>
+
+<span>VQE optimized state</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>OPERATORS</strong>
+
+<span>Excitation operators</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>MATRICES</strong>
+
+<span>Measure matrix elements</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>EIGENVALUES</strong>
+
+<span>Solve EOM problem</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>STATES</strong>
+
+<span>Obtain excited-state energies</span>
+
+</div>
+
+</div>
+
+
+
+<h2>Single and double excitations</h2>
+
+<p>
+The excitation space can contain different classes of
+electronic excitations.
+</p>
+
+<ul>
+
+<li><strong>Single excitations:</strong> one electron is promoted from an occupied orbital to a virtual orbital.</li>
+
+<li><strong>Double excitations:</strong> two electrons are simultaneously promoted.</li>
+
+<li><strong>Higher excitations:</strong> additional operators can be included when required by the electronic structure.</li>
+
+</ul>
+
+<p>
+The choice of excitation operators controls the size and
+quality of the EOM calculation.
+</p>
+
+
+
+<h2>EOM-VQE and qEOM</h2>
+
+<p>
+EOM-VQE and quantum equation-of-motion methods such as qEOM
+share a common physical idea: an optimized ground state is
+used as the reference from which excited states are obtained.
+</p>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Method</th>
+
+<th>Primary role</th>
+
+<th>Typical output</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>VQE</td>
+
+<td>Ground-state optimization</td>
+
+<td>Ground-state energy</td>
+
+</tr>
+
+
+<tr>
+
+<td>QSE</td>
+
+<td>Subspace expansion</td>
+
+<td>Low-energy states and corrected energies</td>
+
+</tr>
+
+
+<tr>
+
+<td>qEOM</td>
+
+<td>Equation-of-motion excited states</td>
+
+<td>Excitation energies</td>
+
+</tr>
+
+
+<tr>
+
+<td>EOM-VQE</td>
+
+<td>VQE reference + EOM analysis</td>
+
+<td>Excited-state energies and properties</td>
+
+</tr>
+
+
+<tr>
+
+<td>ADAPT-VQE</td>
+
+<td>Adaptive ground-state ansatz</td>
+
+<td>Compact optimized state</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+
+
+<h2>EOM-VQE for molecular spectroscopy</h2>
+
+<p>
+Excitation energies obtained from EOM-VQE can be used as a
+starting point for studying molecular spectroscopic properties.
+</p>
+
+<ul>
+
+<li>Electronic excitation spectra</li>
+
+<li>Absorption transitions</li>
+
+<li>Low-lying singlet states</li>
+
+<li>Charge-transfer states</li>
+
+<li>Excited-state energy differences</li>
+
+<li>Photochemical processes</li>
+
+</ul>
+
+
+
+<h2>Application to donor–acceptor molecules</h2>
+
+<p>
+Donor–acceptor organic molecules are particularly interesting
+because their electronic properties depend on the interaction
+between donor and acceptor fragments.
+</p>
+
+<p>
+EOM-VQE can be incorporated into a computational workflow for
+investigating low-energy excited states and electronic
+transitions in photovoltaic materials.
+</p>
+
+
+<div class="highlight">
+
+<strong>Photovoltaic workflow:</strong>
+
+<p>
+
+Donor–Acceptor Molecule → Geometry Optimization → DFT/HF
+→ Active Space → Qubit Hamiltonian → VQE
+→ EOM-VQE → Excitation Energies → Optical Analysis
+
+</p>
+
+</div>
+
+
+
+<h2>Connection with HOMO–LUMO analysis</h2>
+
+<p>
+Classical DFT calculations commonly provide frontier orbital
+energies such as the HOMO and LUMO and their energy difference.
+</p>
+
+<p>
+Quantum excited-state methods provide complementary information
+by directly targeting many-electron excited-state energies.
+</p>
+
+<p>
+Therefore, HOMO–LUMO gaps and quantum excitation energies
+should be regarded as related but distinct quantities.
+</p>
+
+
+
+<h2>Advantages</h2>
+
+<ul>
+
+<li>Uses an optimized VQE state as a physically meaningful reference.</li>
+
+<li>Provides access to excited-state information.</li>
+
+<li>Can be combined with active-space quantum chemistry.</li>
+
+<li>Connects quantum algorithms with established equation-of-motion concepts.</li>
+
+<li>Useful for studying molecular electronic transitions.</li>
+
+<li>Potentially applicable to photovoltaic and materials chemistry.</li>
+
+</ul>
+
+
+
+<h2>Challenges</h2>
+
+<ul>
+
+<li>The quality of the VQE ground state affects the excited-state results.</li>
+
+<li>The excitation-operator space must be chosen carefully.</li>
+
+<li>Quantum measurements can become expensive as the operator space grows.</li>
+
+<li>Noise can affect measured matrix elements.</li>
+
+<li>Near-term hardware limits the size of chemically realistic calculations.</li>
+
+<li>Active-space selection remains an important part of the workflow.</li>
+
+</ul>
+
+
+
+<h2>Software ecosystem</h2>
+
+<p>
+An EOM-VQE workflow can combine classical quantum chemistry
+software with quantum-computing frameworks.
+</p>
+
+<ul>
+
+<li><strong>PySCF</strong> — molecular geometry and electronic structure</li>
+
+<li><strong>Qiskit Nature</strong> — electronic-structure problem construction</li>
+
+<li><strong>Qiskit Algorithms</strong> — VQE and quantum algorithms</li>
+
+<li><strong>Qiskit</strong> — quantum circuits and simulation</li>
+
+<li><strong>PennyLane</strong> — hybrid quantum-classical workflows</li>
+
+</ul>
+
+
+
+<h2>Research workflow for quantum chemistry</h2>
+
+<div class="highlight">
+
+<p>
+
+<strong>
+Molecule → HF/DFT → Active Space → Second Quantization
+→ Qubit Mapping → VQE → EOM-VQE
+→ Excitation Energies → Molecular Properties
+</strong>
+
+</p>
+
+</div>
+
+
+
+<h2>Key takeaway</h2>
+
+<div class="highlight">
+
+<strong>
+EOM-VQE extends ground-state VQE toward excited-state quantum chemistry.
+</strong>
+
+<p>
+The method combines a variationally optimized ground state
+with equation-of-motion techniques to extract information
+about molecular excited states and excitation energies.
+</p>
+
+</div>
+
+
+
+<h2>Recommended learning sequence</h2>
+
+<p>
+For chemistry researchers entering quantum computing, the
+following progression provides a practical route:
+</p>
+
+<div class="workflow">
+
+<div class="workflow-step">
+
+<strong>01</strong>
+
+<span>Quantum Mechanics</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>02</strong>
+
+<span>Hartree–Fock</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>03</strong>
+
+<span>Second Quantization</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>04</strong>
+
+<span>Qubit Mapping</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>05</strong>
+
+<span>VQE</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>06</strong>
+
+<span>qEOM / QSE</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>07</strong>
+
+<span>EOM-VQE</span>
+
+</div>
+
+
+<div class="workflow-step">
+
+<strong>08</strong>
+
+<span>Research Applications</span>
+
+</div>
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+
+<footer class="site-footer">
+
+<div class="container">
+
+<p>
+Quantum Chemistry Lab — Prof. Nambury Surendra Babu
+</p>
+
+<p>
+Quantum Computing • Computational Chemistry • Materials Science
+</p>
+
+</div>
+
+</footer>
+
+
+</body>
+
+</html>
