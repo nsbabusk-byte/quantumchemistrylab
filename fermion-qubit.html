@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fermion-to-Qubit Mapping | Quantum Chemistry Lab</title>
+
+<meta name="description"
+content="Fermion-to-qubit mapping methods including Jordan-Wigner and Bravyi-Kitaev transformations for quantum computing in chemistry.">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+<div class="container">
+
+<a class="brand" href="index.html">
+
+<span class="brand-photo">
+<img src="photo1.jpeg" alt="Prof. Nambury Surendra Babu">
+</span>
+
+<div>
+<strong>Quantum Chemistry Lab</strong>
+<small>Quantum Computing • Computational Chemistry • Materials Science</small>
+</div>
+
+</a>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="quantum-chemistry.html">Quantum Computing</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="publications.html">Publications</a>
+<a href="teaching.html">Teaching</a>
+<a href="cv.html">CV</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+</div>
+
+</header>
+
+
+<main>
+
+
+<section class="hero">
+
+<div class="container">
+
+<p class="eyebrow">
+QUANTUM COMPUTING • SECOND QUANTIZATION
+</p>
+
+<h1>
+Fermion-to-Qubit<br>
+<em>Mapping.</em>
+</h1>
+
+<p class="lead">
+Transforming the fermionic electronic-structure problem into
+a qubit Hamiltonian suitable for quantum computers.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">
+01 — WHY MAPPING IS REQUIRED
+</p>
+
+<h2>
+From Electrons to Qubits
+</h2>
+
+<p>
+Molecular electronic-structure problems are naturally expressed
+in terms of fermionic creation and annihilation operators.
+Quantum computers, however, operate using quantum bits or qubits.
+</p>
+
+<p>
+A fermion-to-qubit mapping provides the mathematical transformation
+between these two descriptions. The result is a qubit Hamiltonian
+expressed using Pauli operators that can be implemented as quantum
+circuits and measured on a quantum processor.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Fermionic Representation</h3>
+<p>
+Electrons are represented using fermionic creation and annihilation
+operators that obey anticommutation relations.
+</p>
+</div>
+
+<div class="card">
+<h3>Qubit Representation</h3>
+<p>
+The electronic Hamiltonian is transformed into operators acting
+on qubits.
+</p>
+</div>
+
+<div class="card">
+<h3>Quantum Circuit</h3>
+<p>
+The resulting Pauli operators can be measured using quantum circuits
+within algorithms such as VQE.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">
+02 — FERMIONIC OPERATORS
+</p>
+
+<h2>
+Creation and Annihilation Operators
+</h2>
+
+<p>
+In second quantization, the electronic Hamiltonian is written using
+creation and annihilation operators. These operators describe the
+occupation of molecular spin-orbitals.
+</p>
+
+<div class="formula">
+
+a<sub>p</sub><sup>†</sup> :
+creation operator
+
+<br><br>
+
+a<sub>p</sub> :
+annihilation operator
+
+</div>
+
+<p>
+The operators satisfy fermionic anticommutation relations. These
+relations are essential because electrons are fermions and their
+many-electron wavefunction must obey the Pauli exclusion principle.
+</p>
+
+<div class="formula">
+
+{a<sub>p</sub>, a<sub>q</sub><sup>†</sup>}
+=
+δ<sub>pq</sub>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">
+03 — JORDAN–WIGNER TRANSFORMATION
+</p>
+
+<h2>
+Jordan–Wigner Mapping
+</h2>
+
+<p>
+The Jordan–Wigner transformation provides one of the most direct
+methods for mapping fermionic operators onto qubit operators.
+</p>
+
+<p>
+Each spin-orbital is associated with a qubit whose computational
+basis represents its occupation state.
+</p>
+
+<div class="formula">
+
+a<sub>j</sub><sup>†</sup>
+=
+½
+(X<sub>j</sub> − iY<sub>j</sub>)
+Π<sub>k&lt;j</sub>Z<sub>k</sub>
+
+</div>
+
+<p>
+The string of Z operators preserves the fermionic anticommutation
+relations when the fermionic operators are represented by qubits.
+</p>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Advantage</h3>
+
+<p>
+The Jordan–Wigner transformation is conceptually simple and
+straightforward to implement.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Limitation</h3>
+
+<p>
+The transformation can introduce long strings of Pauli-Z operators,
+which may increase circuit depth and measurement requirements.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">
+04 — BRAVYI–KITAEV TRANSFORMATION
+</p>
+
+<h2>
+Bravyi–Kitaev Mapping
+</h2>
+
+<p>
+The Bravyi–Kitaev transformation provides an alternative mapping
+between fermionic operators and qubits.
+</p>
+
+<p>
+Instead of storing occupation information directly in individual
+qubits, the transformation distributes occupation and parity
+information throughout the qubit representation.
+</p>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Occupation Information</h3>
+
+<p>
+Stores information about whether molecular spin-orbitals are occupied.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Parity Information</h3>
+
+<p>
+Stores parity information associated with groups of spin-orbitals.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Reduced Operator Strings</h3>
+
+<p>
+Can produce shorter Pauli operator strings than the standard
+Jordan–Wigner transformation for suitable problems.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">
+05 — PAULI OPERATORS
+</p>
+
+<h2>
+The Qubit Hamiltonian
+</h2>
+
+<p>
+After fermion-to-qubit mapping, the molecular Hamiltonian is expressed
+as a weighted sum of tensor products of Pauli operators.
+</p>
+
+<div class="formula">
+
+H =
+Σ<sub>i</sub> c<sub>i</sub>P<sub>i</sub>
+
+</div>
+
+<p>
+where c<sub>i</sub> are real coefficients and P<sub>i</sub> represents
+a Pauli string composed of X, Y, Z and identity operators.
+</p>
+
+<div class="formula">
+
+P<sub>i</sub>
+∈
+{I, X, Y, Z}<sup>⊗n</sup>
+
+</div>
+
+<p>
+This qubit Hamiltonian is the form required by quantum algorithms
+such as the Variational Quantum Eigensolver.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">
+06 — MOLECULAR HAMILTONIAN
+</p>
+
+<h2>
+From Electronic Hamiltonian to Qubit Hamiltonian
+</h2>
+
+<div class="workflow">
+
+<div>
+Molecular<br>Orbitals
+</div>
+
+<span>→</span>
+
+<div>
+Second<br>Quantization
+</div>
+
+<span>→</span>
+
+<div>
+Fermionic<br>Hamiltonian
+</div>
+
+<span>→</span>
+
+<div>
+Qubit<br>Mapping
+</div>
+
+</div>
+
+<div class="workflow">
+
+<div>
+Pauli<br>Hamiltonian
+</div>
+
+<span>→</span>
+
+<div>
+Quantum<br>Circuit
+</div>
+
+<span>→</span>
+
+<div>
+Measurement
+</div>
+
+<span>→</span>
+
+<div>
+Energy
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">
+07 — CONNECTION WITH VQE
+</p>
+
+<h2>
+Fermion-to-Qubit Mapping and VQE
+</h2>
+
+<p>
+The fermion-to-qubit transformation is a critical step in the
+quantum-computing workflow for molecular electronic structure.
+</p>
+
+<div class="workflow">
+
+<div>
+Molecule
+</div>
+
+<span>→</span>
+
+<div>
+HF / DFT
+</div>
+
+<span>→</span>
+
+<div>
+Active Space
+</div>
+
+<span>→</span>
+
+<div>
+Fermionic Hamiltonian
+</div>
+
+</div>
+
+<div class="workflow">
+
+<div>
+Jordan–Wigner<br>
+or Bravyi–Kitaev
+</div>
+
+<span>→</span>
+
+<div>
+Qubit Hamiltonian
+</div>
+
+<span>→</span>
+
+<div>
+VQE
+</div>
+
+<span>→</span>
+
+<div>
+Ground-State Energy
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">
+08 — CHEMISTRY SOFTWARE
+</p>
+
+<h2>
+Practical Implementation
+</h2>
+
+<p>
+Modern quantum-chemistry software packages automate many of the
+steps involved in fermion-to-qubit mapping.
+</p>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>PySCF</h3>
+
+<p>
+Provides molecular integrals, Hartree–Fock and density-functional
+theory calculations used to construct the electronic Hamiltonian.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Qiskit Nature</h3>
+
+<p>
+Provides electronic-structure workflows and transformations from
+fermionic Hamiltonians to qubit Hamiltonians.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Jordan–Wigner</h3>
+
+<p>
+A widely used mapping for converting fermionic operators into
+Pauli operators.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Bravyi–Kitaev</h3>
+
+<p>
+An alternative mapping that can provide more compact operator
+representations.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">
+09 — WHY MAPPING MATTERS
+</p>
+
+<h2>
+The Chemistry–Quantum Computing Bridge
+</h2>
+
+<p>
+Fermion-to-qubit mapping is the central mathematical bridge between
+traditional computational quantum chemistry and quantum computing.
+</p>
+
+<p>
+A chemistry researcher therefore needs to understand not only how
+molecular orbitals and electronic Hamiltonians are generated, but also
+how these fermionic quantities are encoded into qubit operators.
+</p>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Quantum Chemistry</h3>
+
+<p>
+Molecular orbitals, electron correlation and electronic Hamiltonians.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Quantum Representation</h3>
+
+<p>
+Fermionic operators are transformed into Pauli operators acting on qubits.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Quantum Algorithms</h3>
+
+<p>
+The resulting qubit Hamiltonian becomes the input for VQE, qEOM,
+QSE and other quantum algorithms.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">
+10 — LEARNING PATHWAY
+</p>
+
+<h2>
+From Second Quantization to VQE
+</h2>
+
+<p class="lead">
+
+Quantum Mechanics
+→ Hartree–Fock
+→ Electron Correlation
+→ Second Quantization
+→ Fermion-to-Qubit Mapping
+→ VQE
+→ qEOM
+→ ADAPT-VQE
+
+</p>
+
+<p>
+Understanding fermion-to-qubit mapping completes the conceptual
+transition from the language of electronic structure to the language
+of quantum circuits.
+</p>
+
+<a class="btn primary" href="quantum-chemistry.html">
+Back to Quantum Computing for Chemists
+</a>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<footer class="site-footer">
+
+<div class="container">
+
+<p>
+<strong>Quantum Chemistry Lab</strong>
+</p>
+
+<p>
+Prof. Nambury Surendra Babu · Professor of Chemistry ·
+University of Dodoma, Tanzania
+</p>
+
+</div>
+
+</footer>
+
+</body>
+
+</html>
