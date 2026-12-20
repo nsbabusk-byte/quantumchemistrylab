@@ -1,372 +1,707 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Publications | Quantum Chemistry Lab</title>
-
-<meta name="description"
-content="Research publications of Prof. Nambury Surendra Babu in computational quantum chemistry, materials science, organic photovoltaics and quantum computing.">
-
+<meta name="description" content="Research publications of Prof. Nambury Surendra Babu in computational quantum chemistry, materials science, organic photovoltaics and quantum computing for chemistry.">
 <link rel="stylesheet" href="style.css">
+<style>
+.pub-summary {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin:40px 0 70px;
+}
+.pub-stat {
+  border-top:1px solid #d8e0e5;
+  padding-top:18px;
+}
+.pub-stat strong {
+  display:block;
+  font-size:2rem;
+  margin-bottom:6px;
+}
+.pub-stat span {
+  color:#687681;
+}
+.pub-year {
+  margin:0 0 64px;
+}
+.pub-year h2 {
+  font-size:2rem;
+  margin-bottom:24px;
+  padding-bottom:12px;
+  border-bottom:1px solid #d8e0e5;
+}
+.pub-item {
+  display:grid;
+  grid-template-columns:54px 1fr;
+  gap:20px;
+  padding:24px 0;
+  border-bottom:1px solid #e5eaed;
+}
+.pub-number {
+  font-weight:700;
+  color:#149c9c;
+  font-size:.95rem;
+}
+.pub-body h3 {
+  font-size:1.08rem;
+  line-height:1.5;
+  margin:0 0 9px;
+}
+.pub-body p {
+  margin:0 0 7px;
+}
+.authors {
+  color:#53636e;
+  line-height:1.6;
+}
+.meta {
+  color:#687681;
+  line-height:1.6;
+}
+.doi {
+  display:inline-block;
+  margin-left:10px;
+  font-weight:700;
+  text-decoration:none;
+}
+@media(max-width:800px){
+  .pub-summary{grid-template-columns:1fr;}
+  .pub-item{grid-template-columns:42px 1fr;gap:12px;}
+}
+</style>
 </head>
 
 <body>
-
 <header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">
+      <span class="brand-photo">
+        <img src="photo1.jpeg" alt="Prof. Nambury Surendra Babu">
+      </span>
+      <div>
+        <strong>Quantum Chemistry Lab</strong>
+        <small>Quantum Computing • Computational Chemistry • Materials Science</small>
+      </div>
+    </a>
 
-<div class="container nav">
-
-<div class="brand">
-<div class="brand-mark">QCL</div>
-
-<div>
-<strong>Quantum Chemistry Lab</strong>
-<span>Quantum Computing • Computational Chemistry • Materials Science</span>
-</div>
-</div>
-
-<nav>
-<a href="index.html">Home</a>
-<a href="quantum-chemistry.html">Research</a>
-<a href="quantum-chemistry.html">Quantum Computing</a>
-<a href="tutorials.html">Tutorials</a>
-<a href="publications.html">Publications</a>
-<a href="teaching.html">Teaching</a>
-</nav>
-
-</div>
-
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="quantum-chemistry.html">Quantum Computing</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="publications.html" aria-current="page">Publications</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="cv.html">CV</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
 </header>
 
-
 <main>
-
 <section class="hero">
-
-<div class="container">
-
-<div class="eyebrow">06 — RESEARCH OUTPUT</div>
-
-<h1>
-Publications
-</h1>
-
-<p>
-Research in computational quantum chemistry, materials science,
-organic photovoltaics, molecular electronic structure and quantum
-computing for chemistry.
-</p>
-
-</div>
-
+  <div class="container">
+    <p class="eyebrow">06 — RESEARCH OUTPUT</p>
+    <h1>Publications</h1>
+    <p class="lead">
+      Research in computational quantum chemistry, materials science,
+      organic photovoltaics, molecular electronic structure and quantum computing for chemistry.
+    </p>
+  </div>
 </section>
-
 
 <section class="section">
-
-<div class="container">
-
-<h2>Research Publications</h2>
-
-<p class="lead">
-Our research combines theoretical chemistry, electronic-structure
-methods, computational materials science and emerging quantum
-computing approaches to understand molecular and materials properties.
-</p>
-
-
-<div class="stats">
-
-<div class="card">
-<h3>56+</h3>
-<p>Research Papers</p>
-</div>
-
-<div class="card">
-<h3>23+</h3>
-<p>Years of Research Experience</p>
-</div>
-
-<div class="card">
-<h3>QCL</h3>
-<p>Computational Quantum Chemistry Lab</p>
-</div>
-
-</div>
-
-
-<h2>Research Areas</h2>
-
-<div class="grid">
-
-<article class="card">
-
-<div class="number">01</div>
-
-<h3>Computational Quantum Chemistry</h3>
-
-<p>
-Density Functional Theory (DFT), Time-Dependent DFT (TD-DFT),
-molecular electronic structure, frontier molecular orbitals,
-excitation energies and electronic properties.
-</p>
-
-</article>
-
-
-<article class="card">
-
-<div class="number">02</div>
-
-<h3>Organic Photovoltaics</h3>
-
-<p>
-Computational design and investigation of donor–acceptor molecules,
-non-fullerene acceptors, organic solar-cell materials and
-structure–property relationships.
-</p>
-
-</article>
-
-
-<article class="card">
-
-<div class="number">03</div>
-
-<h3>Materials Science</h3>
-
-<p>
-Theoretical investigation of molecular and functional materials
-for electronic, optical and energy-related applications.
-</p>
-
-</article>
-
-
-<article class="card">
-
-<div class="number">04</div>
-
-<h3>Quantum Computing for Chemistry</h3>
-
-<p>
-VQE, qEOM, QSE, ADAPT-VQE and EOM-VQE approaches for molecular
-ground-state and excited-state electronic-structure calculations.
-</p>
-
-</article>
-
-</div>
-
-
-<h2>Selected Research Themes</h2>
-
-<div class="publication-list">
-
-<article class="publication">
-
-<span class="publication-year">01</span>
-
-<div>
-
-<h3>
-Quantum Computing and Molecular Electronic Structure
-</h3>
-
-<p>
-Development and application of quantum algorithms for molecular
-ground-state energies, excited states and electronic properties.
-</p>
-
-<a href="vqe.html">VQE Tutorial →</a>
-
-</div>
-
-</article>
-
-
-<article class="publication">
-
-<span class="publication-year">02</span>
-
-<div>
-
-<h3>
-Quantum Equation-of-Motion Methods
-</h3>
-
-<p>
-Investigation of qEOM and related quantum methods for calculating
-molecular excitation energies and excited-state properties.
-</p>
-
-<a href="qeom.html">qEOM Tutorial →</a>
-
-</div>
-
-</article>
-
-
-<article class="publication">
-
-<span class="publication-year">03</span>
-
-<div>
-
-<h3>
-Adaptive Quantum Algorithms
-</h3>
-
-<p>
-Exploration of ADAPT-VQE and adaptive quantum-circuit strategies
-for efficient molecular electronic-structure calculations.
-</p>
-
-<a href="adapt-vqe.html">ADAPT-VQE Tutorial →</a>
-
-</div>
-
-</article>
-
-
-<article class="publication">
-
-<span class="publication-year">04</span>
-
-<div>
-
-<h3>
-Organic Solar-Cell Materials</h3>
-
-<p>
-Computational design of donor–acceptor systems and investigation
-of molecular orbital energies, energy gaps and optical properties
-for photovoltaic applications.
-</p>
-
-</div>
-
-</article>
-
-
-<article class="publication">
-
-<span class="publication-year">05</span>
-
-<div>
-
-<h3>
-DFT and TD-DFT Studies</h3>
-
-<p>
-First-principles investigations of molecular structure, frontier
-orbitals, absorption properties and electronic transitions.
-</p>
-
-</div>
-
-</article>
-
-
-<article class="publication">
-
-<span class="publication-year">06</span>
-
-<div>
-
-<h3>
-Computational Materials Chemistry</h3>
-
-<p>
-Application of quantum-chemical calculations to understand and
-predict properties of functional molecular and materials systems.
-</p>
-
-</div>
-
-</article>
-
-</div>
-
-
-<h2>Publication List</h2>
-
-<div class="notice">
-
-<p>
-<strong>Complete publication list</strong>
-</p>
-
-<p>
-The full list of publications, including journal information,
-DOI links and publication years, will be added to this section.
-</p>
-
-<p>
-For collaboration, research discussions or access to specific
-papers, please contact Prof. Nambury Surendra Babu.
-</p>
-
-</div>
-
-
-<h2>Research & Collaboration</h2>
-
-<p class="lead">
-The Quantum Chemistry Lab is interested in collaborations involving
-computational chemistry, quantum computing, molecular electronic
-structure, photovoltaic materials and quantum algorithms for chemistry.
-</p>
-
-
-<div class="cta">
-
-<h3>
-Interested in collaboration?
-</h3>
-
-<p>
-We welcome academic collaborations, student projects, research
-visits and discussions on quantum computing for chemistry and
-materials science.
-</p>
-
-<a href="index.html" class="button">
-Back to Quantum Chemistry Lab →
-</a>
-
-</div>
-
-</div>
-
+  <div class="container">
+    <h2>Research Publications</h2>
+    <p>
+      The publication record spans computational quantum chemistry, electronic-structure
+      methods, molecular materials, photovoltaics, physical chemistry and related areas.
+    </p>
+
+    <div class="pub-summary">
+      <div class="pub-stat"><strong>65+</strong><span>Research Publications</span></div>
+      <div class="pub-stat"><strong>1999–2025</strong><span>Publication Period</span></div>
+      <div class="pub-stat"><strong>QCL</strong><span>Computational Quantum Chemistry Lab</span></div>
+    </div>
+
+    <section class="pub-year"><h2>2025</h2>
+        <article class="pub-item">
+          <div class="pub-number">01</div>
+          <div class="pub-body">
+            <h3>Advances in copolymers based on polyvinylidene fluoride (PVDF) and their composites for piezoelectric energy harvesting</h3>
+            <p class="authors">Riwaa IO, Banyikwaa AT, Costab R, Vevedc A, Babu NS, Sahinia MG.</p>
+            <p class="meta">Resources Chemicals and Materials 2025 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">02</div>
+          <div class="pub-body">
+            <h3>Effect of electron donor groups on optoelectronic properties of betalain dyes: A DFT study</h3>
+            <p class="authors">Tsere MH, Costa R, Deogratias G, Pogrebnaya T, Pogrebnoi A, Machunda R, Al-Qurashi OS, Wazzan N, Babu NS.</p>
+            <p class="meta">ChemistryOpen 2025 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">03</div>
+          <div class="pub-body">
+            <h3>Solvent dependent structural, electronic, and optical properties of ureidopeptidomimetics: A DFT and TD-DFT study on the effects of donor and acceptor functional groups</h3>
+            <p class="authors">Pavani Y, Aravind S, Padmavathi KV, Rao MS, Babu NS.</p>
+            <p class="meta">Oxford Open Materials Science 2025 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article></section><section class="pub-year"><h2>2024</h2>
+        <article class="pub-item">
+          <div class="pub-number">04</div>
+          <div class="pub-body">
+            <h3>The effect of π-spacer on D-A′-π-A system organic dyes for dye-sensitized solar cells (DSSCs) technology: A computational approach</h3>
+            <p class="authors">Sanama MK, Abubakari I, Babu NS.</p>
+            <p class="meta">Oxford Open Materials Science 2024 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">05</div>
+          <div class="pub-body">
+            <h3>Theoretical investigation on co-sensitization of natural dyes for dye sensitized solar cells (DSSCs) applications</h3>
+            <p class="authors">Masua AJ, Mwanga S, Pamain SA, Babu NS, Lyimo JE, Laxmikanth.</p>
+            <p class="meta">East African Journal of Science, Technology and Innovation 2024 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">06</div>
+          <div class="pub-body">
+            <h3>Deciphering breast cancer cell heterogeneity: A quantum dot-conjugate approach employing MCF-7 and THP-1 co-cultures</h3>
+            <p class="authors">Vyshnava SS, Babu NS, Chittepu OR, Vasikarla KP, Anupalli RR, Reddy PVG, Dowlathabad MRR.</p>
+            <p class="meta">New Journal of Chemistry 2024 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">07</div>
+          <div class="pub-body">
+            <h3>DFT and TD-DFT studies of the effect of internal acceptor based on D-A′-π-A structure for dye-sensitized solar cells</h3>
+            <p class="authors">Sanama MK, Abubakari I, Babu NS.</p>
+            <p class="meta">East African Journal of Science, Technology and Innovation 2024 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">08</div>
+          <div class="pub-body">
+            <h3>DFT and TD-DFT studies of D-π-A organic dye molecules with different spacers for highly efficient reliable dye-sensitized solar cells</h3>
+            <p class="authors">Babu NS, Malang MPK, Abubakari I.</p>
+            <p class="meta">ChemistryOpen 2024 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">09</div>
+          <div class="pub-body">
+            <h3>Effect of acceptor on the electronic and optical properties of designed D-A-D molecules for organic solar cells by DFT and TD-DFT method</h3>
+            <p class="authors">Tigawa R, Abubakari I, Babu NS.</p>
+            <p class="meta">East African Journal of Science, Technology and Innovation 2024 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">11</div>
+          <div class="pub-body">
+            <h3>Theoretical studies of electronic and optical characteristics in donor-π-acceptor (D-π-A) dyes: DFT and TD-DFT methods</h3>
+            <p class="authors">Babu NS, Khalfan MS, Vuai SAH.</p>
+            <p class="meta">Oxford Open Materials Science 2024 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article></section><section class="pub-year"><h2>2023</h2>
+        <article class="pub-item">
+          <div class="pub-number">10</div>
+          <div class="pub-body">
+            <h3>Theoretical and conceptual framework to design D-π-A type organic dyes for application in dye-sensitized solar cells</h3>
+            <p class="authors">Makangara JJ, Sahini MG, Babu NS.</p>
+            <p class="meta">Journal of the Indian Chemical Society 2023 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">12</div>
+          <div class="pub-body">
+            <h3>DFT and TD-DFT study of optical and electronic properties of new donor–acceptor–donor (D–A–D′) monomers for polymer solar cells</h3>
+            <p class="authors">Lyakurwa M, Babu NS.</p>
+            <p class="meta">Oxford Open Materials Science 2023 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article></section><section class="pub-year"><h2>2022</h2>
+        <article class="pub-item">
+          <div class="pub-number">13</div>
+          <div class="pub-body">
+            <h3>DFT and TD-DFT studies of 1,3,5-tris(diphenylamino)benzene derivatives based hole transport materials: Application for perovskite solar cells</h3>
+            <p class="authors">Babu NS, Riwa IO.</p>
+            <p class="meta">Optical and Quantum Electronics 2022 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">14</div>
+          <div class="pub-body">
+            <h3>DFT and TD-DFT study of new triphenylamine-based (D-A-D) donor materials for high-efficiency organic solar cells</h3>
+            <p class="authors">Babu NS.</p>
+            <p class="meta">Materials Advances 2022 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">15</div>
+          <div class="pub-body">
+            <h3>Synthesis and photocurrent density–photovoltage (J–V) characterization of a novel alizarin derivative dye for dye-sensitized solar cell technology</h3>
+            <p class="authors">Abubakari I, Babu NS, Vuai S, Makangara J.</p>
+            <p class="meta">International Journal of Energy and Environmental Engineering 2022 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">16</div>
+          <div class="pub-body">
+            <h3>Studies of new 2,7-carbazole (CB)-based donor-acceptor-donor (D-A-D) monomers as possible electron donors in polymer solar cells by DFT and TD-DFT methods</h3>
+            <p class="authors">Babu NS.</p>
+            <p class="meta">ChemistryOpen 2022 </p>
+          </div>
+        </article></section><section class="pub-year"><h2>2021</h2>
+        <article class="pub-item">
+          <div class="pub-number">17</div>
+          <div class="pub-body">
+            <h3>DFT and TD-DFT studies for optoelectronic properties of coumarin-based donor-π-acceptor (D-π-A) dyes: Applications in dye-sensitized solar cells</h3>
+            <p class="authors">Vuai SAH, Khalfan MS, Babu NS.</p>
+            <p class="meta">Heliyon 2021 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">18</div>
+          <div class="pub-body">
+            <h3>Donor–acceptor–donor (D-A-D) structural monomers as donor materials in polymer solar cells: A DFT/TD-DFT approach</h3>
+            <p class="authors">Babu NS.</p>
+            <p class="meta">Designed Monomers and Polymers 2021 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">19</div>
+          <div class="pub-body">
+            <h3>Theoretical studies of optoelectronic and photovoltaic properties of D–A polymer monomers by density functional theory (DFT)</h3>
+            <p class="authors">Babu NS, Vuai SAH.</p>
+            <p class="meta">Designed Monomers and Polymers 2021 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">20</div>
+          <div class="pub-body">
+            <h3>Theoretical design of low bandgap donor–acceptor (D-A) monomers for polymer solar cells: DFT and TD-DFT study</h3>
+            <p class="authors">Vuai SAH, Babu NS.</p>
+            <p class="meta">Designed Monomers and Polymers 2021 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">21</div>
+          <div class="pub-body">
+            <h3>2-hexylthiophene-substituted alizarin-based (D–π–A) organic dyes for dye-sensitized solar cell applications: Density functional theory and UV–Vis studies</h3>
+            <p class="authors">Abubakari I, Babu NS, Vuai S, Makangara J.</p>
+            <p class="meta">Journal of Chemical Research 2021 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article></section><section class="pub-year"><h2>2020</h2>
+        <article class="pub-item">
+          <div class="pub-number">22</div>
+          <div class="pub-body">
+            <h3>Optical and photovoltaic properties of substituted alizarin dyes for dye-sensitized solar cells application</h3>
+            <p class="authors">Abubakari I, Babu NS, Vuai S, Makangara J.</p>
+            <p class="meta">Energy Sources Part A 2020 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article></section><section class="pub-year"><h2>2019</h2>
+        <article class="pub-item">
+          <div class="pub-number">23</div>
+          <div class="pub-body">
+            <h3>TD-DFT investigations on optoelectronic properties of fluorescein dye derivatives in dye-sensitized solar cells (DSSCs)</h3>
+            <p class="authors">Juma JM, Vuai SAH, Babu NS.</p>
+            <p class="meta">International Journal of Photoenergy 2019 <a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">DOI</a></p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">24</div>
+          <div class="pub-body">
+            <h3>Density functional theory (DFT) studies of electronic structures and photoelectrical properties of coumarin-based dyes applications to dye-sensitized solar cells</h3>
+            <p class="authors">Vuai SH, Babu NS.</p>
+            <p class="meta">JETIR 2019 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">25</div>
+          <div class="pub-body">
+            <h3>Computational studies for effect of electron donor and acceptor groups on 2-amino-1,3-benzothiazole tautomers by Hartree–Fock (HF) and density functional theory (DFT)</h3>
+            <p class="authors">Swaroopa Rani A, Babu NS.</p>
+            <p class="meta">JETIR 2019 </p>
+          </div>
+        </article></section><section class="pub-year"><h2>2018</h2>
+        <article class="pub-item">
+          <div class="pub-number">26</div>
+          <div class="pub-body">
+            <h3>Computational studies of quantum chemical descriptors of Sudan Orange G (SOG) dye derivatives using density functional theory (DFT) methods</h3>
+            <p class="authors">Swaroopa Rani A, Babu NS.</p>
+            <p class="meta">JETIR 2018 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">27</div>
+          <div class="pub-body">
+            <h3>Theoretical studies of electronic and optical properties for some new azo disperse dyes for dye-sensitized solar cells using TD and TD-DFT methods</h3>
+            <p class="authors">Onoka I, Babu NS, Makangara J.</p>
+            <p class="meta">IJAR 2018 </p>
+          </div>
+        </article></section><section class="pub-year"><h2>2017</h2>
+        <article class="pub-item">
+          <div class="pub-number">28</div>
+          <div class="pub-body">
+            <h3>A review of third generation solar cells: Polymer solar cells</h3>
+            <p class="authors">Babu NS.</p>
+            <p class="meta">Elixir Computational Chemistry 2017 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">29</div>
+          <div class="pub-body">
+            <h3>Theoretical studies of electronic and photovoltaic properties of new derivatives of Sudan dye by DFT and TD-DFT method</h3>
+            <p class="authors">Babu NS, Makangara JJ, Onoka I.</p>
+            <p class="meta">Elixir Applied Chemistry 2017 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">30</div>
+          <div class="pub-body">
+            <h3>DFT studies of molecular structure, electronic, thermodynamic and nonlinear optical properties of leucomalachite green dye</h3>
+            <p class="authors">Babu NS, Makangara JJ, Onoka I.</p>
+            <p class="meta">American International Journal of Research in Formal, Applied &amp; Natural Sciences 2017 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">31</div>
+          <div class="pub-body">
+            <h3>Chemometrics studies for global and local reactivity descriptors of amide-imidol tautomers of lactams by HF and DFT methods at different basis sets in gas phase</h3>
+            <p class="authors">Babu NS, Saidi N, Katundu M, Makangara JJ.</p>
+            <p class="meta">European Journal of Biomedical and Pharmaceutical Sciences 2017 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">32</div>
+          <div class="pub-body">
+            <h3>Computational studies of molecular structure, vibrational frequencies and equilibrium constant for lactam-lactim tautomerism by HF and DFT methods in gas phase</h3>
+            <p class="authors">Katundu SM, Babu NS, Makangara JJ.</p>
+            <p class="meta">Elixir Computational Chemistry 2017 </p>
+          </div>
+        </article></section><section class="pub-year"><h2>2016</h2>
+        <article class="pub-item">
+          <div class="pub-number">33</div>
+          <div class="pub-body">
+            <h3>Theoretical studies of transition state, equilibrium constants and molecular descriptors of 2-amino-1,3-benzothiazole tautomers by density functional theory (DFT)</h3>
+            <p class="authors">Babu NS.</p>
+            <p class="meta">Elixir Applied Chemistry 2016 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">34</div>
+          <div class="pub-body">
+            <h3>Computational and chemometrics study of molecular descriptors for butene derivatives by density functional theory (DFT)</h3>
+            <p class="authors">Babu NS, Onoka I.</p>
+            <p class="meta">Journal of Chemical and Pharmaceutical Research 2016 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">35</div>
+          <div class="pub-body">
+            <h3>Computational studies for inhibitory action of 2-mercapto-1-methylimidazole tautomers on steel using density functional theory method (DFT)</h3>
+            <p class="authors">Babu NS, Vinod Kumar T.</p>
+            <p class="meta">IJCTC 2016 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">36</div>
+          <div class="pub-body">
+            <h3>Computational studies of stability and molecular descriptors of 2-pyridone and 2-pyridinethione tautomers by density functional theory (DFT)</h3>
+            <p class="authors">Babu NS, Onoka I, Tappa VK.</p>
+            <p class="meta">European Journal of Biomedical and Pharmaceutical Sciences 2016 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">37</div>
+          <div class="pub-body">
+            <h3>Theoretical study of the electronic spectra, static first hyperpolarizability and antiradical capacity of 2-pyridone tautomers by density functional theory (DFT)</h3>
+            <p class="authors">Laxmikanth C, Babu NS, Onoka I.</p>
+            <p class="meta">AIJRPLS 2016 </p>
+          </div>
+        </article></section><section class="pub-year"><h2>2015</h2>
+        <article class="pub-item">
+          <div class="pub-number">38</div>
+          <div class="pub-body">
+            <h3>Computational studies and multivariate analysis of global and local reactivity descriptors of five-membered heterocyclic molecules by density functional theory (DFT)</h3>
+            <p class="authors">Babu NS, Prashanth Kumar P.</p>
+            <p class="meta">International Journal of Pure and Applied Research 2015 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">39</div>
+          <div class="pub-body">
+            <h3>Studies for reactivity indexes of cyanuric acid tautomers in different solvents by ab initio Hartree–Fock (HF) theory</h3>
+            <p class="authors">Babu NS, Jayaprakash D.</p>
+            <p class="meta">Advances in Chemotherapy 2015 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">40</div>
+          <div class="pub-body">
+            <h3>Studies of global and reactivity descriptors of cyanuric acid tautomers using chemometric methods</h3>
+            <p class="authors">Babu NS, Jayaprakash D.</p>
+            <p class="meta">Elixir Applied Chemistry 2015 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">41</div>
+          <div class="pub-body">
+            <h3>Global and reactivity descriptors studies of cyanuric acid tautomers in different solvents using density functional theory (DFT)</h3>
+            <p class="authors">Babu NS, Jayaprakash D.</p>
+            <p class="meta">International Journal of Scientific &amp; Engineering Research 2015 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">42</div>
+          <div class="pub-body">
+            <h3>Theoretical study of molecular structure and tautomerism of N-(pyridine-2-yl)acetamide by density functional theory (DFT)</h3>
+            <p class="authors">Babu NS, Tadesse S, Jayaprakash D.</p>
+            <p class="meta">Elixir Computational Chemistry 2015 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">43</div>
+          <div class="pub-body">
+            <h3>Density functional theory (DFT) studies of the stability of tautomers and equilibrium constants of cyanuric acid (CA) in different solvents</h3>
+            <p class="authors">Babu NS, Jayaprakash D.</p>
+            <p class="meta">Journal of Chemical and Pharmaceutical Research 2015 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">44</div>
+          <div class="pub-body">
+            <h3>Theoretical investigation of transition state for the purine alkaloids 1,3-dimethyl isoguanine and 6-amino-1,3-dimethyl-1H-purin-2(3H)-one by density functional theory (DFT)</h3>
+            <p class="authors">Babu NS, AbuteLelisho T, Tadesse S.</p>
+            <p class="meta">International Journal of Research Studies in Science, Engineering and Technology 2015 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">45</div>
+          <div class="pub-body">
+            <h3>Combined computational and chemometric study of benzothiazole molecule by semiempirical, Hartree–Fock (HF) and density functional theory (DFT) at different levels of basis sets</h3>
+            <p class="authors">Babu NS, Sagar GY.</p>
+            <p class="meta">International Journal of Applied Research 2015 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">46</div>
+          <div class="pub-body">
+            <h3>Computational and chemometric studies of global and local reactivity descriptors of N-(pyridine-2-yl) acetamide isomers by density functional theory (DFT)</h3>
+            <p class="authors">Babu NS, Sagar GY.</p>
+            <p class="meta">Journal of Chemical and Pharmaceutical Research 2015 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">47</div>
+          <div class="pub-body">
+            <h3>Ab initio and density functional theory studies of vibrational spectra and assignment of fundamental modes of benzothiazole</h3>
+            <p class="authors">Babu NS.</p>
+            <p class="meta">International Journal of Chemical Studies 2015 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">48</div>
+          <div class="pub-body">
+            <h3>Computational studies on molecular structure and interpretation of vibrational spectra, thermodynamical and HOMO-LUMO analysis of mephedrone using density functional theory and ab initio methods</h3>
+            <p class="authors">Babu NS, Tedase S.</p>
+            <p class="meta">European Journal of Biomedical and Pharmaceutical Sciences 2015 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">49</div>
+          <div class="pub-body">
+            <h3>Computational study of the stability of tautomers and equilibrium constants of cyanuric acid (CA) in different solvents</h3>
+            <p class="authors">Babu NS, Jayaprakash D.</p>
+            <p class="meta">Advances in Chemotherapy 2015 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">50</div>
+          <div class="pub-body">
+            <h3>Analysis of selected metals in edible fish and bottom sediment from Lake Hawassa, Ethiopia</h3>
+            <p class="authors">Haile E, Tadesse S, Babu NS, Endale M.</p>
+            <p class="meta">Elixir Journal of Applied Chemistry 2015 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">51</div>
+          <div class="pub-body">
+            <h3>Theoretical studies of the vibrational spectra and molecular electrostatic potentials (MEP) of allopurinol isomers</h3>
+            <p class="authors">Babu NS.</p>
+            <p class="meta">Elixir Computational Chemistry 2015 </p>
+          </div>
+        </article></section><section class="pub-year"><h2>2014</h2>
+        <article class="pub-item">
+          <div class="pub-number">52</div>
+          <div class="pub-body">
+            <h3>Theoretical studies of stability and local molecular properties of allopurinol isomers by density functional theory</h3>
+            <p class="authors">Babu NS, Tedasse S, Lelisho TA, Padmaja N.</p>
+            <p class="meta">International Journal of Pharmaceutical Research Scholars 2014 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">53</div>
+          <div class="pub-body">
+            <h3>Computational studies for oxidation–reduction reactions of cinnoline-4(1H)-one in aqueous phase by density functional theory</h3>
+            <p class="authors">Babu NS.</p>
+            <p class="meta">British Journal of Applied Science and Technology 2014 </p>
+          </div>
+        </article></section><section class="pub-year"><h2>2013</h2>
+        <article class="pub-item">
+          <div class="pub-number">54</div>
+          <div class="pub-body">
+            <h3>Solvent effects on the relative stability for tautomerism of (R)-4-amino-1,2-oxazolidin-3-one (cycloserine): Ab initio and density functional theory calculations</h3>
+            <p class="authors">Babu NS.</p>
+            <p class="meta">Journal of Computational Methods in Molecular Design 2013 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">55</div>
+          <div class="pub-body">
+            <h3>Theoretical study of stability, tautomerism, equilibrium constants (pKT) of 2-thiouracil in gas phase and different solvents (water and acetonitrile) by the density functional theory method</h3>
+            <p class="authors">Babu NS.</p>
+            <p class="meta">American Chemical Science Journal 2013 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">56</div>
+          <div class="pub-body">
+            <h3>Computational and electrochemical studies on the redox reaction of quinoxalin-2(H)-one and its derivatives in aqueous solution</h3>
+            <p class="authors">Babu NS, Tedesse S, Lelisho TA.</p>
+            <p class="meta">Journal of Chemical and Pharmaceutical Research 2013 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">57</div>
+          <div class="pub-body">
+            <h3>DFT studies of molecular structure, equilibrium constant for keto-enol tautomerism and geometrical isomerism (E-Z) of 2-amino-1-phenylpropan-1-one (cathinone)</h3>
+            <p class="authors">Babu NS.</p>
+            <p class="meta">Advances in Applied Science Research 2013 </p>
+          </div>
+        </article></section><section class="pub-year"><h2>2012</h2>
+        <article class="pub-item">
+          <div class="pub-number">58</div>
+          <div class="pub-body">
+            <h3>Computational studies of solvent effects on structure and vibrational spectra of isoflavonoid 5,7-dihydroxy-3-(4-hydroxyphenyl) chromen-4-one (genistein) by ab initio HF and DFT methods</h3>
+            <p class="authors">Babu NS, Lelisho TA.</p>
+            <p class="meta">Advances in Applied Science Research 2012 </p>
+          </div>
+        </article></section><section class="pub-year"><h2>2006</h2>
+        <article class="pub-item">
+          <div class="pub-number">59</div>
+          <div class="pub-body">
+            <h3>Thermodynamic study of polymer-surfactant interaction in aqueous system</h3>
+            <p class="authors">Babu NS.</p>
+            <p class="meta">Journal of the Indian Chemical Society 2006 </p>
+          </div>
+        </article></section><section class="pub-year"><h2>2002</h2>
+        <article class="pub-item">
+          <div class="pub-number">60</div>
+          <div class="pub-body">
+            <h3>Effect of polymer and temperature on the critical micellar concentration of aqueous sodium dodecyl sulfate</h3>
+            <p class="authors">Babu NS, Subha MCS.</p>
+            <p class="meta">Journal of the Indian Chemical Society 2002 </p>
+          </div>
+        </article></section><section class="pub-year"><h2>2001</h2>
+        <article class="pub-item">
+          <div class="pub-number">61</div>
+          <div class="pub-body">
+            <h3>Miscibility and interaction studies of poly(vinyl pyrrolidone)/poly(vinyl alcohol) in dimethyl sulphoxide by ultrasonic velocity and viscosity</h3>
+            <p class="authors">Rao AS, Bahadur Alisha S, Babu NS, Subha MCS, Naidu BVK, Rao KC.</p>
+            <p class="meta">Journal of the Acoustical Society of India 2001 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">62</div>
+          <div class="pub-body">
+            <h3>Ultrasonic velocity of binary liquid mixtures of triethylamine with cellosolves at 308.15 K</h3>
+            <p class="authors">Bahadur Alisha S, Babu NS, Subha MCS, Naidu BVK, Rao KC.</p>
+            <p class="meta">Journal of the Acoustical Society of India 2001 </p>
+          </div>
+        </article></section><section class="pub-year"><h2>2000</h2>
+        <article class="pub-item">
+          <div class="pub-number">63</div>
+          <div class="pub-body">
+            <h3>Equivalent conductance, viscosity and apparent molar volume studies of alkali metal propionates in propionic acid + ethanol mixtures at 30°C</h3>
+            <p class="authors">Nagendra Prasad B, Bahadur Alisha S, Babu NS, Subha MCS, Naidu BVK, Rao KC.</p>
+            <p class="meta">Journal of the Indian Chemical Society 2000 </p>
+          </div>
+        </article></section><section class="pub-year"><h2>1999</h2>
+        <article class="pub-item">
+          <div class="pub-number">64</div>
+          <div class="pub-body">
+            <h3>Miscibility and interaction studies on polymer blends of poly(methacrylic acid)/poly(vinyl pyrrolidone) by ultrasonic velocity, viscosity and refractometric methods</h3>
+            <p class="authors">Nagendra Prasad B, Bahadur Alisha S, Babu NS, Subha MCS, Naidu BVK, Rao KC.</p>
+            <p class="meta">Journal of the Acoustical Society of India 1999 </p>
+          </div>
+        </article>
+        <article class="pub-item">
+          <div class="pub-number">65</div>
+          <div class="pub-body">
+            <h3>Ultrasonic study of binary liquid mixtures of isooctane with butylamine, sec-butylamine, tert-butylamine and dibutylamine at 308.15 K</h3>
+            <p class="authors">Bahadur Alisha S, Babu NS, Subha MCS.</p>
+            <p class="meta">International Conference and Exhibition on Ultrasonics (ICEU-99) 1999 </p>
+          </div>
+        </article></section>
+  </div>
 </section>
 
+<section class="section alt">
+  <div class="container">
+    <p class="eyebrow">RECENT RESEARCH OUTPUT</p>
+    <h2>Preprints &amp; Reprints</h2>
+    <p>
+      Recent quantum-computing research and preprints related to VQE,
+      excited-state calculations and quantum-computing-assisted materials analysis.
+    </p>
+    
+    <article class="pub-item">
+      <div class="pub-number">R1</div>
+      <div class="pub-body">
+        <h3>Nambury Surendra Babu, Quantum Chemical Calculations of H₂, HeH⁺, LiH, BeH₂, H₂O, NH₃, CH₄, CO₂, and N₂ Molecules Using the Variational Quantum Eigensolver(VQE): Ground State Energies,Potential Energy Surfaces, and Quantum Circuit Analysis. Research Square, DOI</h3>
+        <p class="meta"><a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">Open record</a></p>
+      </div>
+    </article>
+    <article class="pub-item">
+      <div class="pub-number">R2</div>
+      <div class="pub-body">
+        <h3>Nambury Surendra Babu,Variational Quantum Eigen solver Calculations of Carbon mono sulfide (CS): Ground-State Energy, Potential Energy Curve, Ionization, Excited States and One-Electron Properties Benchmarked against Full Configuration Interaction. Research Square, DOI</h3>
+        <p class="meta"><a class="doi" href="https://doi.org/10" target="_blank" rel="noopener">Open record</a></p>
+      </div>
+    </article>
+    <article class="pub-item">
+      <div class="pub-number">R3</div>
+      <div class="pub-body">
+        <h3>Nambury Surendra Babu,Recent Advances in Variational Quantum Eigensolver Methods for Computational Chemistry on Noisy Intermediate-Scale Quantum Devices. ChemRxiv, https:// doi.org/10.26434/chemrxiv.15014184/v1</h3>
+        <p class="meta"></p>
+      </div>
+    </article>
+    <article class="pub-item">
+      <div class="pub-number">R4</div>
+      <div class="pub-body">
+        <h3>Nambury Surendra Babu, Quantum-Computing-Assisted Band-Gap and Excited-State Analysis of an Organic Photovoltaic Molecule: A DFT–VQE–SQD–qEOM Workflow. ChemRxiv, https:// doi.org/10.26434/chemrxiv.15014181/v1.</h3>
+        <p class="meta"></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Research &amp; Collaboration</h2>
+    <p>
+      The Quantum Chemistry Lab welcomes research collaborations in computational
+      quantum chemistry, quantum computing for chemistry, molecular electronic structure,
+      organic photovoltaics and materials science.
+    </p>
+    <a class="btn primary" href="contact.html">Contact Prof. Babu</a>
+  </div>
+</section>
 </main>
-
-
-<footer>
-
-<div class="container">
-
-<p>
-<strong>Quantum Chemistry Lab</strong>
-</p>
-
-<p>
-Prof. Nambury Surendra Babu<br>
-Department of Chemistry, University of Dodoma
-</p>
-
-<p>
-Quantum Computing • Computational Chemistry • Materials Science
-</p>
-
-</div>
-
-</footer>
-
 </body>
 </html>
