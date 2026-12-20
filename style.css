@@ -118,3 +118,45 @@
   border-radius: 50% !important;
   background: transparent !important;
 }
+/* Quantum Chemistry Workflow */
+
+.workflow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 32px 0;
+}
+
+.workflow > div {
+  background: #ffffff;
+  border: 1px solid #d9e3ea;
+  border-radius: 12px;
+  padding: 16px 20px;
+  min-width: 130px;
+  text-align: center;
+  font-weight: 600;
+  color: #162033;
+  box-shadow: 0 4px 14px rgba(20, 40, 60, 0.06);
+}
+
+.workflow > span {
+  font-size: 24px;
+  font-weight: 700;
+  color: #16a6a0;
+}
+
+@media (max-width: 800px) {
+  .workflow {
+    flex-direction: column;
+  }
+
+  .workflow > span {
+    transform: rotate(90deg);
+  }
+
+  .workflow > div {
+    width: 80%;
+  }
+}
