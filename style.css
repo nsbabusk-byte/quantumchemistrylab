@@ -82,3 +82,20 @@
   line-height: 1.15;
   margin-bottom: 22px;
 }
+/* Header profile photo */
+.brand-photo {
+  width: 48px;
+  height: 48px;
+  display: block !important;
+  flex-shrink: 0;
+}
+
+.brand-photo img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  display: block !important;
+  visibility: visible !important;
+}
