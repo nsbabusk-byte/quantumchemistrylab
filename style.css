@@ -99,3 +99,22 @@
   display: block !important;
   visibility: visible !important;
 }
+/* Final header photo fix */
+.site-header .brand-photo {
+  width: 48px !important;
+  height: 48px !important;
+  display: block !important;
+  background: transparent !important;
+  border: none !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+
+.site-header .brand-photo img {
+  width: 48px !important;
+  height: 48px !important;
+  display: block !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+}
