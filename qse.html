@@ -58,684 +58,384 @@ content="Quantum Subspace Expansion (QSE) for quantum chemistry: excited states,
 
 <main>
 
-
 <section class="hero">
-
 <div class="container">
 
-<div class="eyebrow">07 — QUANTUM SUBSPACE METHODS</div>
+<p class="eyebrow">QUANTUM COMPUTING • EXCITED STATES</p>
 
-<h1>
-Quantum Subspace<br>
-<span>Expansion for Chemistry.</span>
-</h1>
+<h1>Quantum Subspace<br><em>Expansion.</em></h1>
 
-<p>
-A practical introduction to Quantum Subspace Expansion (QSE)
-for calculating excited states, improving quantum results,
-and studying molecular electronic structure.
+<p class="lead">
+A quantum-computing method for exploring excited states and improving
+electronic-structure calculations through a quantum-generated subspace.
 </p>
 
 </div>
-
 </section>
 
 
+<section class="section">
+<div class="container">
 
-<section class="container content">
-
+<p class="eyebrow">01 — INTRODUCTION</p>
 
 <h2>What is Quantum Subspace Expansion?</h2>
 
 <p>
-Quantum Subspace Expansion (QSE) is a quantum-classical method
-that uses a prepared approximate ground state to explore a
-small subspace of the molecular Hilbert space.
+Quantum Subspace Expansion (QSE) is a quantum algorithmic framework
+that uses a correlated ground state to construct a small subspace of
+physically relevant quantum states.
 </p>
 
 <p>
-Instead of directly preparing every excited-state wavefunction,
-QSE constructs a set of states related to the ground state and
-uses quantum measurements to determine the Hamiltonian and
-overlap matrices within this subspace.
-</p>
-
-
-<div class="highlight">
-
-<strong>Key idea:</strong>
-
-<p>
-Prepare a good approximate ground state first, generate a
-small physically meaningful subspace around it, measure the
-required matrix elements, and solve a classical generalized
-eigenvalue problem to obtain energies.
+By solving the electronic-structure problem within this subspace,
+QSE can provide information about excited states and can also help
+reduce errors in quantum computations.
 </p>
 
 </div>
-
-
-
-<h2>Why is QSE important for chemistry?</h2>
-
-<p>
-Molecular properties are not limited to the electronic ground
-state. Excited states are important for spectroscopy,
-photochemistry, charge transfer, fluorescence, and photovoltaic
-energy conversion.
-</p>
-
-<p>
-QSE provides a way to extract information about low-lying
-excited states from a quantum state that has already been
-prepared.
-</p>
-
-
-<ul>
-
-<li>Excited-state energy calculations</li>
-
-<li>Low-lying electronic states</li>
-
-<li>Optical and spectroscopic properties</li>
-
-<li>Charge-transfer states</li>
-
-<li>Error mitigation for approximate quantum states</li>
-
-<li>Post-processing of VQE results</li>
-
-</ul>
-
-
-
-<h2>From VQE to QSE</h2>
-
-<p>
-The Quantum Subspace Expansion workflow naturally follows a
-ground-state VQE calculation.
-</p>
-
-
-<div class="workflow">
-
-
-<div class="workflow-step">
-
-<strong>01</strong>
-
-<span>Build molecular Hamiltonian</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>02</strong>
-
-<span>Prepare Hartree–Fock state</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>03</strong>
-
-<span>Optimize VQE ground state</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>04</strong>
-
-<span>Generate subspace operators</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>05</strong>
-
-<span>Measure Hamiltonian and overlap matrices</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>06</strong>
-
-<span>Solve generalized eigenvalue problem</span>
-
-</div>
-
-
-</div>
-
-
-
-<h2>The QSE subspace</h2>
-
-<p>
-Suppose the approximate VQE ground state is written as
-</p>
-
-<div class="equation">
-
-|Ψ<sub>0</sub>⟩
-
-</div>
-
-<p>
-A set of operators can be applied to this state to generate
-additional basis states:
-</p>
-
-<div class="equation">
-
-|Ψ<sub>i</sub>⟩ = O<sub>i</sub>|Ψ<sub>0</sub>⟩
-
-</div>
-
-<p>
-The collection of these states forms the QSE subspace.
-The choice of operators determines which physical excitations
-can be represented.
-</p>
-
-
-
-<h2>Hamiltonian matrix</h2>
-
-<p>
-Within the selected subspace, the Hamiltonian matrix elements
-are obtained from quantum measurements:
-</p>
-
-<div class="equation">
-
-H<sub>ij</sub>
-=
-⟨Ψ<sub>0</sub>|
-O<sub>i</sub><sup>†</sup>
-H
-O<sub>j</sub>
-|Ψ<sub>0</sub>⟩
-
-</div>
-
-<p>
-Similarly, the overlap matrix is
-</p>
-
-<div class="equation">
-
-S<sub>ij</sub>
-=
-⟨Ψ<sub>0</sub>|
-O<sub>i</sub><sup>†</sup>
-O<sub>j</sub>
-|Ψ<sub>0</sub>⟩
-
-</div>
-
-
-
-<h2>Generalized eigenvalue problem</h2>
-
-<p>
-The QSE energies are obtained by solving the classical
-generalized eigenvalue equation:
-</p>
-
-<div class="equation">
-
-H C = S C E
-
-</div>
-
-<p>
-The resulting eigenvalues correspond to approximate energies
-of the states represented within the selected subspace.
-</p>
-
-
-<div class="highlight">
-
-<strong>Important:</strong>
-
-<p>
-The lowest eigenvalue should be associated with the ground
-state, while higher eigenvalues can provide approximations
-to low-lying excited states.
-</p>
-
-</div>
-
-
-
-<h2>Choice of operators</h2>
-
-<p>
-The quality of a QSE calculation depends strongly on the
-operators used to construct the subspace.
-</p>
-
-<p>
-For molecular electronic-structure calculations, operators
-may be constructed from fermionic excitation operators or
-their corresponding qubit representations.
-</p>
-
-
-<ul>
-
-<li>Single excitations</li>
-
-<li>Double excitations</li>
-
-<li>Particle-hole operators</li>
-
-<li>Spin-adapted operators</li>
-
-<li>Problem-specific excitation operators</li>
-
-</ul>
-
-
-
-<h2>QSE and excited states</h2>
-
-<p>
-One of the most useful applications of QSE is the calculation
-of excited-state energies.
-</p>
-
-<p>
-After the VQE ground state has been optimized, excitation
-operators generate a compact representation of the nearby
-electronic states.
-</p>
-
-
-<div class="workflow">
-
-
-<div class="workflow-step">
-
-<strong>GROUND</strong>
-
-<span>VQE optimized state</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>SUBSPACE</strong>
-
-<span>Excitation operators</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>MATRICES</strong>
-
-<span>H and S measurements</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>ENERGIES</strong>
-
-<span>Generalized eigenvalue problem</span>
-
-</div>
-
-
-</div>
-
-
-
-<h2>QSE for molecular spectroscopy</h2>
-
-<p>
-Excited-state information obtained using QSE can be used to
-study molecular processes involving electronic transitions.
-</p>
-
-
-<ul>
-
-<li>Vertical excitation energies</li>
-
-<li>Electronic absorption</li>
-
-<li>Photochemical processes</li>
-
-<li>Charge-transfer transitions</li>
-
-<li>Donor–acceptor molecules</li>
-
-<li>Organic photovoltaic materials</li>
-
-</ul>
-
-
-
-<h2>QSE and quantum error mitigation</h2>
-
-<p>
-QSE can also be used as a quantum error-mitigation technique.
-Noise in near-term quantum devices can introduce errors into
-the prepared VQE state.
-</p>
-
-<p>
-By expanding the state into a carefully selected subspace,
-some effects of these errors can be identified and reduced
-through classical post-processing.
-</p>
-
-
-<div class="highlight">
-
-<strong>Research perspective:</strong>
-
-<p>
-QSE is particularly interesting for near-term quantum chemistry
-because it combines quantum measurements with classical
-linear-algebra techniques to extract additional information
-from an approximate quantum state.
-</p>
-
-</div>
-
-
-
-<h2>QSE compared with qEOM</h2>
-
-<p>
-QSE and quantum equation-of-motion methods are closely related
-in their use of a reference ground state and excitation
-operators, but their mathematical formulations and practical
-implementations can differ.
-</p>
-
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>Method</th>
-
-<th>Main purpose</th>
-
-<th>Typical application</th>
-
-</tr>
-
-</thead>
-
-
-<tbody>
-
-<tr>
-
-<td>VQE</td>
-
-<td>Ground-state energy</td>
-
-<td>Molecular ground states</td>
-
-</tr>
-
-
-<tr>
-
-<td>QSE</td>
-
-<td>Subspace energies and error mitigation</td>
-
-<td>Excited states and noisy quantum calculations</td>
-
-</tr>
-
-
-<tr>
-
-<td>qEOM</td>
-
-<td>Excitation energies</td>
-
-<td>Electronic excited states</td>
-
-</tr>
-
-
-<tr>
-
-<td>ADAPT-VQE</td>
-
-<td>Adaptive ansatz construction</td>
-
-<td>Compact ground-state circuits</td>
-
-</tr>
-
-</tbody>
-
-</table>
-
-
-
-<h2>QSE in a quantum chemistry workflow</h2>
-
-
-<div class="workflow">
-
-
-<div class="workflow-step">
-
-<strong>01</strong>
-
-<span>Molecular geometry</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>02</strong>
-
-<span>Hartree–Fock / DFT</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>03</strong>
-
-<span>Active-space selection</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>04</strong>
-
-<span>Second-quantized Hamiltonian</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>05</strong>
-
-<span>Fermion-to-qubit mapping</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>06</strong>
-
-<span>VQE ground state</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>07</strong>
-
-<span>QSE subspace</span>
-
-</div>
-
-
-<div class="workflow-step">
-
-<strong>08</strong>
-
-<span>Excited-state energies</span>
-
-</div>
-
-
-</div>
-
-
-
-<h2>Software tools</h2>
-
-<p>
-QSE calculations can be developed using the same computational
-chemistry and quantum-computing ecosystem used for VQE and qEOM.
-</p>
-
-
-<ul>
-
-<li><strong>PySCF</strong> — molecular electronic structure</li>
-
-<li><strong>Qiskit Nature</strong> — chemistry problem construction</li>
-
-<li><strong>Qiskit Algorithms</strong> — VQE and quantum algorithms</li>
-
-<li><strong>Qiskit</strong> — quantum circuits and simulation</li>
-
-<li><strong>PennyLane</strong> — hybrid quantum-classical workflows</li>
-
-</ul>
-
-
-
-<h2>Example research workflow</h2>
-
-<p>
-For a donor–acceptor photovoltaic molecule, a practical
-workflow can be organized as:
-</p>
-
-
-<div class="highlight">
-
-<p>
-
-<strong>
-Molecule → Geometry Optimization → HF/DFT → Active Space
-→ Qubit Hamiltonian → VQE → QSE → Excited States
-→ Optical Properties
-</strong>
-
-</p>
-
-</div>
-
-
-
-<h2>Connection with photovoltaic materials</h2>
-
-<p>
-For organic photovoltaic research, QSE can be particularly
-useful for investigating low-energy electronic states and
-excitation processes in donor–acceptor molecular systems.
-</p>
-
-<p>
-Such calculations can complement conventional DFT and
-time-dependent DFT studies by providing a quantum-computing
-perspective on molecular electronic structure.
-</p>
-
-
-
-<h2>Limitations</h2>
-
-<ul>
-
-<li>The quality of QSE depends on the quality of the reference VQE state.</li>
-
-<li>The selected operator pool determines the accessible subspace.</li>
-
-<li>Large subspaces increase the number of quantum measurements.</li>
-
-<li>Noise can affect Hamiltonian and overlap matrix elements.</li>
-
-<li>Active-space selection remains important for molecular systems.</li>
-
-</ul>
-
-
-
-<h2>Key takeaway</h2>
-
-<div class="highlight">
-
-<strong>QSE connects ground-state quantum computing with excited-state chemistry.</strong>
-
-<p>
-A well-prepared VQE state can serve as the starting point for
-constructing a compact subspace from which additional
-electronic states can be extracted using classical
-post-processing.
-</p>
-
-</div>
-
-
-
-<h2>Next step</h2>
-
-<p>
-After learning QSE, the natural progression is to combine
-VQE, QSE and qEOM for molecular excited-state calculations.
-These approaches provide complementary routes toward
-quantum simulations of molecular electronic structure.
-</p>
-
-
 </section>
 
 
-</main>
+<section class="section alt">
+<div class="container">
 
+<p class="eyebrow">02 — WHY QSE?</p>
+
+<h2>Why Quantum Subspace Expansion?</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Excited States</h3>
+<p>
+QSE provides a route for estimating molecular excitation energies
+from a quantum-computed ground state.
+</p>
+</div>
+
+<div class="card">
+<h3>Error Reduction</h3>
+<p>
+The subspace formulation can help recover useful physical information
+from imperfect quantum states and noisy calculations.
+</p>
+</div>
+
+<div class="card">
+<h3>Small Effective Problem</h3>
+<p>
+Instead of solving the full molecular Hamiltonian directly,
+QSE works within a physically motivated subspace.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section class="section">
+<div class="container">
+
+<p class="eyebrow">03 — BASIC IDEA</p>
+
+<h2>From a Ground State to a Subspace</h2>
+
+<p>
+The starting point is an approximate correlated ground state
+obtained using a method such as VQE.
+</p>
+
+<div class="workflow">
+
+<div>Ground State</div>
+<span>→</span>
+<div>Excitation Operators</div>
+<span>→</span>
+<div>Quantum Measurements</div>
+<span>→</span>
+<div>Subspace</div>
+
+</div>
+
+<p>
+The selected operators generate a set of states that span a reduced
+quantum subspace containing information about low-lying electronic states.
+</p>
+
+</div>
+</section>
+
+
+<section class="section alt">
+<div class="container">
+
+<p class="eyebrow">04 — MATHEMATICAL FORMULATION</p>
+
+<h2>The QSE Generalized Eigenvalue Problem</h2>
+
+<p>
+QSE constructs Hamiltonian and overlap matrices in the selected subspace.
+The excitation energies are obtained by solving a generalized eigenvalue problem.
+</p>
+
+<div class="formula">
+
+H<sub>ij</sub> c<sub>j</sub>
+=
+E
+S<sub>ij</sub> c<sub>j</sub>
+
+</div>
+
+<p>
+Here, H represents the Hamiltonian matrix in the subspace,
+S is the overlap matrix, c contains the expansion coefficients,
+and E represents the corresponding subspace energies.
+</p>
+
+</div>
+</section>
+
+
+<section class="section">
+<div class="container">
+
+<p class="eyebrow">05 — QSE WORKFLOW</p>
+
+<h2>Quantum Subspace Expansion Workflow</h2>
+
+<div class="workflow">
+
+<div>Molecular Hamiltonian</div>
+<span>→</span>
+<div>VQE Ground State</div>
+<span>→</span>
+<div>Operator Set</div>
+
+</div>
+
+<div class="workflow">
+
+<div>Quantum Measurements</div>
+<span>→</span>
+<div>H and S Matrices</div>
+<span>→</span>
+<div>Generalized Eigenvalue Problem</div>
+
+</div>
+
+<div class="workflow">
+
+<div>Excitation Energies</div>
+<span>→</span>
+<div>Excited States</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section class="section alt">
+<div class="container">
+
+<p class="eyebrow">06 — CONNECTION WITH VQE</p>
+
+<h2>VQE + QSE</h2>
+
+<p>
+VQE provides an approximate ground-state wavefunction, while QSE
+uses that state as the starting point for exploring nearby electronic states.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>VQE</h3>
+<p>
+Optimizes a parameterized quantum circuit to approximate the
+molecular ground-state energy.
+</p>
+</div>
+
+<div class="card">
+<h3>QSE</h3>
+<p>
+Expands around the VQE state to obtain information about excited
+states and other low-energy states.
+</p>
+</div>
+
+<div class="card">
+<h3>Combined Approach</h3>
+<p>
+The combination creates a practical framework for ground- and
+excited-state electronic-structure calculations.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section class="section">
+<div class="container">
+
+<p class="eyebrow">07 — EXCITED-STATE APPLICATIONS</p>
+
+<h2>Molecular Excited States</h2>
+
+<p>
+Excited-state calculations are important for understanding optical
+absorption, electronic transitions, photophysics and photovoltaic materials.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Excitation Energies</h3>
+<p>
+Estimate low-lying electronic excitation energies from a
+quantum-computed ground state.
+</p>
+</div>
+
+<div class="card">
+<h3>Optical Properties</h3>
+<p>
+Excited-state information can contribute to the study of molecular
+absorption and electronic transitions.
+</p>
+</div>
+
+<div class="card">
+<h3>Photovoltaic Materials</h3>
+<p>
+QSE can be explored for donor–acceptor molecules relevant to
+organic photovoltaic research.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section class="section alt">
+<div class="container">
+
+<p class="eyebrow">08 — QSE AND QUANTUM CHEMISTRY</p>
+
+<h2>Position in the Quantum Chemistry Workflow</h2>
+
+<div class="workflow">
+
+<div>Molecule</div>
+<span>→</span>
+<div>HF / DFT</div>
+<span>→</span>
+<div>Active Space</div>
+<span>→</span>
+<div>Hamiltonian</div>
+
+</div>
+
+<div class="workflow">
+
+<div>Qubit Mapping</div>
+<span>→</span>
+<div>VQE</div>
+<span>→</span>
+<div>QSE</div>
+<span>→</span>
+<div>Excited States</div>
+
+</div>
+
+<p>
+QSE therefore provides an important connection between ground-state
+quantum algorithms and excited-state molecular electronic structure.
+</p>
+
+</div>
+</section>
+
+
+<section class="section">
+<div class="container">
+
+<p class="eyebrow">09 — RESEARCH APPLICATIONS</p>
+
+<h2>QSE for Molecular Materials</h2>
+
+<p>
+Our research interest is to investigate quantum algorithms for molecular
+electronic structure, particularly donor–acceptor systems and organic
+photovoltaic materials.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Donor–Acceptor Molecules</h3>
+<p>
+Study electronic structure and low-lying excited states of molecular
+systems relevant to organic solar cells.
+</p>
+</div>
+
+<div class="card">
+<h3>Excited-State Chemistry</h3>
+<p>
+Explore quantum-computing approaches for excitation energies and
+electronic transitions.
+</p>
+</div>
+
+<div class="card">
+<h3>Quantum Algorithms</h3>
+<p>
+Combine VQE, qEOM, QSE and ADAPT-VQE to develop scalable
+quantum-chemistry workflows.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section class="section alt">
+<div class="container">
+
+<p class="eyebrow">10 — LEARNING PATHWAY</p>
+
+<h2>From VQE to QSE</h2>
+
+<p class="lead">
+Quantum Mechanics → Hartree–Fock → Electron Correlation →
+Second Quantization → Qubit Mapping → VQE → QSE → qEOM
+</p>
+
+<a class="btn primary" href="vqe.html">
+Explore VQE
+</a>
+
+<a class="btn secondary" href="qeom.html">
+Explore qEOM
+</a>
+
+</div>
+</section>
+
+</main>
 
 <footer class="site-footer">
 
