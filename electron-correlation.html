@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Electron Correlation | Quantum Chemistry Lab</title>
+
+<meta name="description"
+content="Electron correlation in computational quantum chemistry, including dynamic and static correlation, post-Hartree-Fock methods and quantum computing.">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+<div class="container">
+
+<a class="brand" href="index.html">
+
+<span class="brand-photo">
+<img src="photo1.jpeg" alt="Prof. Nambury Surendra Babu">
+</span>
+
+<div>
+<strong>Quantum Chemistry Lab</strong>
+<small>Quantum Computing • Computational Chemistry • Materials Science</small>
+</div>
+
+</a>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="quantum-chemistry.html">Quantum Computing</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="publications.html">Publications</a>
+<a href="teaching.html">Teaching</a>
+<a href="cv.html">CV</a>
+<a href="contact.html">Contact</a>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<main>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<p class="eyebrow">
+COMPUTATIONAL QUANTUM CHEMISTRY • ELECTRONIC STRUCTURE
+</p>
+
+<h1>
+Electron<br>
+<em>Correlation.</em>
+</h1>
+
+<p class="lead">
+Understanding the limitations of Hartree–Fock and the role of
+electron correlation in accurate molecular electronic structure.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 01 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">01 — BEYOND HARTREE–FOCK</p>
+
+<h2>Why Electron Correlation Matters</h2>
+
+<p>
+Hartree–Fock describes a many-electron system using a single Slater
+determinant and an average mean field experienced by each electron.
+This provides an important first approximation to molecular electronic
+structure, but it does not describe the instantaneous correlated motion
+of electrons completely.
+</p>
+
+<p>
+Because electrons repel one another, their motions are not independent.
+When the position of one electron changes, the probability distribution
+of another electron is affected. This many-electron interaction is
+referred to as <strong>electron correlation</strong>.
+</p>
+
+<p>
+Accurate treatment of electron correlation is essential for predicting
+molecular energies, bond breaking, reaction mechanisms, excitation
+energies and many spectroscopic properties.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 02 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">02 — CORRELATION ENERGY</p>
+
+<h2>What Is Correlation Energy?</h2>
+
+<p>
+The correlation energy is commonly defined as the difference between
+the exact non-relativistic electronic energy and the Hartree–Fock energy
+within the same basis set.
+</p>
+
+<div class="formula">
+
+E<sub>corr</sub> = E<sub>exact</sub> − E<sub>HF</sub>
+
+</div>
+
+<p>
+Since the Hartree–Fock energy is variationally higher than the exact
+ground-state energy, the correlation energy is normally negative.
+</p>
+
+<p>
+The correlation energy provides a quantitative measure of the electronic
+effects that are missing from the Hartree–Fock approximation.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 03 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">03 — TYPES OF CORRELATION</p>
+
+<h2>Dynamic and Static Correlation</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Dynamic Correlation</h3>
+
+<p>
+Dynamic correlation describes the short-range correlated motion of
+electrons caused primarily by their instantaneous Coulomb repulsion.
+</p>
+
+<p>
+It is important for obtaining accurate molecular energies and properties
+near a well-defined electronic configuration.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Static Correlation</h3>
+
+<p>
+Static correlation becomes important when several electronic
+configurations have comparable energies and a single Slater determinant
+is no longer an adequate description.
+</p>
+
+<p>
+This situation commonly appears during bond dissociation, near
+degeneracies and in electronically complex molecules.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 04 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">04 — POST-HARTREE–FOCK METHODS</p>
+
+<h2>How Classical Quantum Chemistry Treats Correlation</h2>
+
+<p>
+Several wavefunction-based methods have been developed to recover
+electron correlation beyond Hartree–Fock.
+</p>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Configuration Interaction</h3>
+
+<p>
+Configuration Interaction (CI) represents the molecular wavefunction
+as a linear combination of multiple electronic configurations.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>MP2</h3>
+
+<p>
+Second-order Møller–Plesset perturbation theory introduces electron
+correlation as a perturbative correction to the Hartree–Fock reference.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Coupled Cluster</h3>
+
+<p>
+Coupled-cluster methods use an exponential wavefunction ansatz and
+provide highly accurate electronic energies. CCSD and CCSD(T) are widely
+used benchmark methods in computational chemistry.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Multireference Methods</h3>
+
+<p>
+Methods such as CASSCF are designed for systems where several electronic
+configurations contribute significantly to the wavefunction.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 05 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">05 — MANY-ELECTRON WAVEFUNCTION</p>
+
+<h2>From One Configuration to Many Configurations</h2>
+
+<p>
+The Hartree–Fock wavefunction can be represented by a single Slater
+determinant:
+</p>
+
+<div class="formula">
+
+Ψ<sub>HF</sub> = Φ<sub>0</sub>
+
+</div>
+
+<p>
+A correlated wavefunction can instead be expressed as a combination
+of several electronic configurations:
+</p>
+
+<div class="formula">
+
+Ψ = c<sub>0</sub>Φ<sub>0</sub>
++ Σ c<sub>i</sub><sup>a</sup>Φ<sub>i</sub><sup>a</sup>
++ Σ c<sub>ij</sub><sup>ab</sup>Φ<sub>ij</sub><sup>ab</sup>
++ ⋯
+
+</div>
+
+<p>
+The additional configurations describe electronic excitations from
+occupied to virtual molecular orbitals and allow the wavefunction to
+capture electron correlation.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 06 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">06 — SECOND QUANTIZATION</p>
+
+<h2>Correlation in Second-Quantized Form</h2>
+
+<p>
+Second quantization provides a compact language for describing
+electronic excitations and correlated many-electron states.
+</p>
+
+<p>
+Creation and annihilation operators can generate excitations from the
+Hartree–Fock reference state:
+</p>
+
+<div class="formula">
+
+a<sub>a</sub><sup>†</sup>a<sub>i</sub> Φ<sub>0</sub>
+
+</div>
+
+<p>
+represents a single excitation from occupied orbital <em>i</em> to
+virtual orbital <em>a</em>.
+</p>
+
+<p>
+Similarly, double excitations can be written as
+</p>
+
+<div class="formula">
+
+a<sub>a</sub><sup>†</sup>
+a<sub>b</sub><sup>†</sup>
+a<sub>j</sub>
+a<sub>i</sub> Φ<sub>0</sub>
+
+</div>
+
+<p>
+These excitation operators form an important conceptual bridge between
+classical correlated methods and quantum algorithms.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 07 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">07 — QUANTUM COMPUTING CONNECTION</p>
+
+<h2>Why Electron Correlation Is Important for Quantum Computing</h2>
+
+<p>
+Electron correlation is one of the central reasons why quantum
+computing is interesting for computational chemistry.
+</p>
+
+<p>
+A quantum computer naturally represents superpositions of many
+electronic configurations. In principle, this provides a powerful
+framework for representing correlated many-electron wavefunctions.
+</p>
+
+<div class="workflow">
+
+<div>Hartree–Fock</div>
+
+<span>→</span>
+
+<div>Electron Correlation</div>
+
+<span>→</span>
+
+<div>Second Quantization</div>
+
+<span>→</span>
+
+<div>Qubit Hamiltonian</div>
+
+</div>
+
+<p>
+The molecular electronic Hamiltonian is transformed into a qubit
+Hamiltonian and then treated using quantum algorithms such as VQE,
+QSE, qEOM and ADAPT-VQE.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 08 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">08 — QUANTUM ALGORITHMS</p>
+
+<h2>Correlation and Variational Quantum Algorithms</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>VQE</h3>
+
+<p>
+The Variational Quantum Eigensolver uses a parameterized quantum state
+to approximate the molecular ground state and its energy.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>QSE</h3>
+
+<p>
+Quantum Subspace Expansion explores a subspace around a computed
+ground state and can provide information about excited states and
+correlated electronic configurations.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>qEOM</h3>
+
+<p>
+Quantum Equation-of-Motion approaches use quantum-computed ground-state
+information to obtain excitation energies.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>ADAPT-VQE</h3>
+
+<p>
+ADAPT-VQE constructs the ansatz adaptively by selecting operators
+according to their contribution to the variational optimization.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 09 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">09 — CHEMISTRY PERSPECTIVE</p>
+
+<h2>Electron Correlation in Molecular Materials</h2>
+
+<p>
+Electron correlation becomes particularly important when studying
+molecular systems whose electronic properties depend on the interaction
+between several occupied and virtual orbitals.
+</p>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Donor–Acceptor Molecules</h3>
+
+<p>
+Correlated electronic structure can influence charge-transfer
+character, frontier orbitals and excited-state behaviour in
+donor–acceptor photovoltaic molecules.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Excited States</h3>
+
+<p>
+Excited-state properties involve electronic configurations beyond the
+ground-state reference and therefore require an appropriate treatment
+of electronic correlation.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Photovoltaic Materials</h3>
+
+<p>
+Understanding correlated electronic states is important for studying
+the electronic properties relevant to organic photovoltaic materials.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 10 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">10 — CLASSICAL TO QUANTUM</p>
+
+<h2>The Conceptual Bridge</h2>
+
+<div class="workflow">
+
+<div>Hartree–Fock</div>
+
+<span>→</span>
+
+<div>Correlation</div>
+
+<span>→</span>
+
+<div>Excitations</div>
+
+<span>→</span>
+
+<div>Second Quantization</div>
+
+</div>
+
+<div class="workflow">
+
+<div>Fermionic Hamiltonian</div>
+
+<span>→</span>
+
+<div>Jordan–Wigner</div>
+
+<span>→</span>
+
+<div>Qubit Hamiltonian</div>
+
+<span>→</span>
+
+<div>VQE / qEOM</div>
+
+</div>
+
+<p>
+This progression connects the fundamental concepts of computational
+quantum chemistry with modern quantum-computing approaches to molecular
+electronic structure.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 11 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">11 — LEARNING PATHWAY</p>
+
+<h2>From Hartree–Fock to Quantum Algorithms</h2>
+
+<p class="lead">
+
+Quantum Mechanics → Hartree–Fock → Electron Correlation →
+Second Quantization → Fermion-to-Qubit Mapping →
+VQE → qEOM → ADAPT-VQE
+
+</p>
+
+<a class="btn primary" href="hartree-fock.html">
+Back to Hartree–Fock
+</a>
+
+<a class="btn secondary" href="quantum-chemistry.html">
+Quantum Computing for Chemists
+</a>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<footer class="site-footer">
+
+<div class="container">
+
+<p>
+<strong>Quantum Chemistry Lab</strong>
+</p>
+
+<p>
+Prof. Nambury Surendra Babu · Professor of Chemistry ·
+University of Dodoma, Tanzania
+</p>
+
+</div>
+
+</footer>
+
+
+</body>
+
+</html>
