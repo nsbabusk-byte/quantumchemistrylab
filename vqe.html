@@ -17,28 +17,34 @@ content="A practical introduction to the Variational Quantum Eigensolver (VQE) f
 
 <header class="site-header">
 
-<div class="container nav">
+  <div class="container nav">
 
-<a class="brand" href="index.html">
-<span>QCL</span>
-<div>
-<strong>Quantum Chemistry Lab</strong>
-<small>Quantum Computing • Computational Chemistry • Materials Science</small>
-</div>
-</a>
+    <a class="brand" href="index.html">
 
-<nav>
-<a href="index.html">Home</a>
-<a href="quantum-chemistry.html">Quantum Computing</a>
-<a href="tutorials.html">Tutorials</a>
-<a href="#">Publications</a>
-<a href="#">Teaching</a>
-</nav>
+      <span class="brand-photo">
+        <img src="photo1.jpeg" alt="Prof. Nambury Surendra Babu">
+      </span>
 
-</div>
+      <div>
+        <strong>Quantum Chemistry Lab</strong>
+        <small>Quantum Computing • Computational Chemistry • Materials Science</small>
+      </div>
+
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="quantum-chemistry.html">Quantum Computing</a>
+      <a href="publications.html">Publications</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="cv.html">CV</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+  </div>
 
 </header>
-
 
 <main>
 
@@ -368,6 +374,53 @@ states.
 </section>
 
 </main>
+  <section class="section alt">
+<div class="container">
+
+<p class="eyebrow">PRACTICAL VQE WORKFLOW</p>
+
+<h2>From Molecular Hamiltonian to Ground-State Energy</h2>
+
+<p>
+A practical VQE calculation begins with a classical electronic-structure
+calculation and then maps the molecular Hamiltonian onto a quantum computer.
+The resulting quantum circuit is optimized iteratively to obtain the
+lowest-energy molecular state.
+</p>
+
+<div class="workflow">
+<div>PySCF</div>
+<span>→</span>
+<div>Active Space</div>
+<span>→</span>
+<div>Fermion Hamiltonian</div>
+<span>→</span>
+<div>Qubit Mapping</div>
+</div>
+
+<div class="workflow">
+<div>Ansatz</div>
+<span>→</span>
+<div>VQE</div>
+<span>→</span>
+<div>Classical Optimizer</div>
+<span>→</span>
+<div>Ground-State Energy</div>
+</div>
+
+<p>
+In our research, this workflow is applied to molecular systems relevant to
+organic photovoltaics and molecular materials, with particular interest in
+ground-state energies, frontier electronic structure and excited-state
+properties.
+</p>
+
+<a class="btn primary" href="tutorials.html">
+Explore VQE Tutorials
+</a>
+
+</div>
+</section>
 
 
 <footer>
