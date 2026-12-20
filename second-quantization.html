@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Second Quantization | Quantum Chemistry Lab</title>
+
+<meta name="description"
+content="Second quantization for computational quantum chemistry and quantum computing, including creation and annihilation operators, electronic Hamiltonians and fermion-to-qubit mapping.">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+<div class="container">
+
+<a class="brand" href="index.html">
+
+<span class="brand-photo">
+<img src="photo1.jpeg" alt="Prof. Nambury Surendra Babu">
+</span>
+
+<div>
+<strong>Quantum Chemistry Lab</strong>
+<small>Quantum Computing • Computational Chemistry • Materials Science</small>
+</div>
+
+</a>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="quantum-chemistry.html">Quantum Computing</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="publications.html">Publications</a>
+<a href="teaching.html">Teaching</a>
+<a href="cv.html">CV</a>
+<a href="contact.html">Contact</a>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<main>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<p class="eyebrow">
+COMPUTATIONAL QUANTUM CHEMISTRY • SECOND QUANTIZATION
+</p>
+
+<h1>
+Second<br>
+<em>Quantization.</em>
+</h1>
+
+<p class="lead">
+The mathematical language that connects molecular electronic structure,
+electron correlation and quantum-computing representations.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 01 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">01 — WHY SECOND QUANTIZATION?</p>
+
+<h2>From Molecular Orbitals to Many-Electron States</h2>
+
+<p>
+In conventional quantum chemistry, electrons are described using
+molecular orbitals and many-electron wavefunctions. As the number of
+electrons and orbitals increases, explicitly writing many-electron
+wavefunctions becomes increasingly complicated.
+</p>
+
+<p>
+Second quantization provides a compact mathematical framework for
+describing systems of identical particles. Instead of explicitly
+tracking individual electrons, we describe whether a spin-orbital is
+occupied or unoccupied.
+</p>
+
+<p>
+This formulation is particularly important for quantum computing because
+molecular electronic Hamiltonians are naturally expressed using
+fermionic creation and annihilation operators before they are mapped
+onto qubits.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 02 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">02 — FERMIONIC STATES</p>
+
+<h2>Occupation of Spin-Orbitals</h2>
+
+<p>
+A molecular electronic state can be represented using a set of
+spin-orbitals. Each spin-orbital can either be occupied by an electron
+or remain empty.
+</p>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Occupied Orbital</h3>
+
+<p>
+An occupied spin-orbital contains an electron and is represented by
+occupation number 1.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Virtual Orbital</h3>
+
+<p>
+An unoccupied spin-orbital has occupation number 0 and can receive an
+electron through an electronic excitation.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Fermionic State</h3>
+
+<p>
+The complete electronic configuration can be represented by an
+occupation-number vector such as
+<strong>|110010...⟩</strong>.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 03 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">03 — CREATION OPERATOR</p>
+
+<h2>Creating an Electron</h2>
+
+<p>
+The creation operator adds an electron to a specified spin-orbital.
+It is commonly written as
+</p>
+
+<div class="formula">
+
+a<sub>p</sub><sup>†</sup>
+
+</div>
+
+<p>
+where <strong>p</strong> identifies the spin-orbital.
+</p>
+
+<p>
+When the orbital is unoccupied, the creation operator produces a new
+fermionic state with that orbital occupied. The fermionic sign convention
+ensures the correct antisymmetry of the electronic wavefunction.
+</p>
+
+<div class="formula">
+
+a<sub>p</sub><sup>†</sup> |0⟩ = |1<sub>p</sub>⟩
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 04 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">04 — ANNIHILATION OPERATOR</p>
+
+<h2>Removing an Electron</h2>
+
+<p>
+The annihilation operator removes an electron from a specified
+spin-orbital.
+</p>
+
+<div class="formula">
+
+a<sub>p</sub>
+
+</div>
+
+<p>
+If the orbital is occupied, the operator removes the electron and
+produces the corresponding state with occupation number zero.
+</p>
+
+<div class="formula">
+
+a<sub>p</sub> |1<sub>p</sub>⟩ = |0⟩
+
+</div>
+
+<p>
+Creation and annihilation operators form the basic building blocks of
+the second-quantized description of electronic structure.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 05 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">05 — FERMIONIC ANTICOMMUTATION</p>
+
+<h2>Why Electrons Behave as Fermions</h2>
+
+<p>
+Electrons are fermions and therefore obey the Pauli exclusion principle.
+The creation and annihilation operators satisfy anticommutation
+relations.
+</p>
+
+<div class="formula">
+
+{ a<sub>p</sub>, a<sub>q</sub><sup>†</sup> }
+= δ<sub>pq</sub>
+
+</div>
+
+<p>
+The remaining anticommutation relations are
+</p>
+
+<div class="formula">
+
+{ a<sub>p</sub>, a<sub>q</sub> } = 0
+
+</div>
+
+<div class="formula">
+
+{ a<sub>p</sub><sup>†</sup>,
+a<sub>q</sub><sup>†</sup> } = 0
+
+</div>
+
+<p>
+These relations guarantee the antisymmetric nature of the electronic
+wavefunction and prevent two identical electrons from occupying the
+same spin-orbital.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 06 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">06 — ELECTRONIC HAMILTONIAN</p>
+
+<h2>The Molecular Hamiltonian in Second Quantization</h2>
+
+<p>
+The electronic Hamiltonian can be written compactly in second-quantized
+form as
+</p>
+
+<div class="formula">
+
+H =
+Σ<sub>pq</sub> h<sub>pq</sub>
+a<sub>p</sub><sup>†</sup>a<sub>q</sub>
++
+1/2 Σ<sub>pqrs</sub>
+h<sub>pqrs</sub>
+a<sub>p</sub><sup>†</sup>
+a<sub>q</sub><sup>†</sup>
+a<sub>r</sub>a<sub>s</sub>
+
+</div>
+
+<p>
+The first term represents one-electron contributions, while the second
+term represents two-electron interactions.
+</p>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>One-Electron Integrals</h3>
+
+<p>
+The coefficients h<sub>pq</sub> contain contributions from electron
+kinetic energy and electron–nuclear attraction.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Two-Electron Integrals</h3>
+
+<p>
+The coefficients h<sub>pqrs</sub> describe electron–electron
+interactions between molecular spin-orbitals.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 07 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">07 — ELECTRONIC EXCITATIONS</p>
+
+<h2>Excitation Operators</h2>
+
+<p>
+Second quantization provides a natural way to describe electronic
+excitations from a reference state, such as the Hartree–Fock
+determinant.
+</p>
+
+<h3>Single Excitation</h3>
+
+<div class="formula">
+
+a<sub>a</sub><sup>†</sup>a<sub>i</sub> |Φ<sub>0</sub>⟩
+
+</div>
+
+<p>
+This removes an electron from occupied orbital <strong>i</strong> and
+places it into virtual orbital <strong>a</strong>.
+</p>
+
+<h3>Double Excitation</h3>
+
+<div class="formula">
+
+a<sub>a</sub><sup>†</sup>
+a<sub>b</sub><sup>†</sup>
+a<sub>j</sub>
+a<sub>i</sub> |Φ<sub>0</sub>⟩
+
+</div>
+
+<p>
+Double excitations move two electrons from occupied orbitals into
+virtual orbitals and are important for describing electron correlation.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 08 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">08 — CONNECTION TO ELECTRON CORRELATION</p>
+
+<h2>Second Quantization and Correlated Wavefunctions</h2>
+
+<p>
+A Hartree–Fock reference state contains a single electronic
+configuration. Correlation methods introduce additional configurations
+through excitation operators.
+</p>
+
+<div class="formula">
+
+|Ψ⟩ =
+c<sub>0</sub>|Φ<sub>0</sub>⟩
++
+Σ c<sub>i</sub><sup>a</sup>
+|Φ<sub>i</sub><sup>a</sup>⟩
++
+Σ c<sub>ij</sub><sup>ab</sup>
+|Φ<sub>ij</sub><sup>ab</sup>⟩
++ ⋯
+
+</div>
+
+<p>
+This concept is central to configuration interaction, coupled-cluster
+theory and modern quantum algorithms.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 09 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">09 — FERMION TO QUBIT</p>
+
+<h2>From Fermionic Operators to Qubits</h2>
+
+<p>
+A quantum computer operates on qubits rather than directly on fermionic
+creation and annihilation operators. Therefore, the second-quantized
+Hamiltonian must be transformed into a qubit Hamiltonian.
+</p>
+
+<div class="workflow">
+
+<div>Fermionic Hamiltonian</div>
+
+<span>→</span>
+
+<div>Fermion-to-Qubit Mapping</div>
+
+<span>→</span>
+
+<div>Qubit Hamiltonian</div>
+
+</div>
+
+<p>
+Two widely used mappings are the <strong>Jordan–Wigner</strong> and
+<strong>Bravyi–Kitaev</strong> transformations.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 10 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">10 — JORDAN–WIGNER MAPPING</p>
+
+<h2>Jordan–Wigner Transformation</h2>
+
+<p>
+The Jordan–Wigner transformation maps fermionic creation and
+annihilation operators onto Pauli operators acting on qubits.
+</p>
+
+<div class="formula">
+
+a<sub>j</sub> =
+1/2
+(X<sub>j</sub> + iY<sub>j</sub>)
+Π<sub>k&lt;j</sub> Z<sub>k</sub>
+
+</div>
+
+<div class="formula">
+
+a<sub>j</sub><sup>†</sup> =
+1/2
+(X<sub>j</sub> − iY<sub>j</sub>)
+Π<sub>k&lt;j</sub> Z<sub>k</sub>
+
+</div>
+
+<p>
+The string of Z operators preserves the required fermionic
+anticommutation relations.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 11 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">11 — BRAVYI–KITAЕV</p>
+
+<h2>Bravyi–Kitaev Mapping</h2>
+
+<p>
+The Bravyi–Kitaev transformation provides an alternative fermion-to-qubit
+mapping that balances occupation and parity information.
+</p>
+
+<p>
+Compared with the Jordan–Wigner transformation, Bravyi–Kitaev mapping
+can reduce the length of certain Pauli operator strings and may provide
+advantages for quantum-circuit construction.
+</p>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Jordan–Wigner</h3>
+
+<p>
+Simple and intuitive occupation-number mapping with straightforward
+interpretation.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Bravyi–Kitaev</h3>
+
+<p>
+Uses a balanced representation of occupation and parity information,
+often producing shorter operator strings.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 12 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">12 — QUANTUM CHEMISTRY WORKFLOW</p>
+
+<h2>From Molecule to Qubit Hamiltonian</h2>
+
+<div class="workflow">
+
+<div>Molecule</div>
+
+<span>→</span>
+
+<div>Geometry</div>
+
+<span>→</span>
+
+<div>HF / DFT</div>
+
+<span>→</span>
+
+<div>Integrals</div>
+
+</div>
+
+<div class="workflow">
+
+<div>Second Quantization</div>
+
+<span>→</span>
+
+<div>Jordan–Wigner / BK</div>
+
+<span>→</span>
+
+<div>Qubit Hamiltonian</div>
+
+</div>
+
+<p>
+This workflow forms the computational bridge between classical quantum
+chemistry and quantum algorithms.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 13 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">13 — QUANTUM ALGORITHMS</p>
+
+<h2>What Comes After Second Quantization?</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>VQE</h3>
+
+<p>
+The Variational Quantum Eigensolver estimates molecular ground-state
+energies using a parameterized quantum circuit and classical
+optimization.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>qEOM</h3>
+
+<p>
+Quantum Equation-of-Motion methods extend the ground-state description
+toward molecular excitation energies.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>QSE</h3>
+
+<p>
+Quantum Subspace Expansion explores a space of states around a
+computed quantum ground state.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>ADAPT-VQE</h3>
+
+<p>
+ADAPT-VQE constructs the variational ansatz adaptively using a selected
+operator pool.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 14 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">14 — LEARNING PATHWAY</p>
+
+<h2>From Hartree–Fock to Quantum Computing</h2>
+
+<p class="lead">
+
+Quantum Mechanics
+→ Hartree–Fock
+→ Electron Correlation
+→ Second Quantization
+→ Fermion-to-Qubit Mapping
+→ VQE
+→ qEOM
+→ ADAPT-VQE
+
+</p>
+
+<div class="buttons">
+
+<a class="btn primary" href="electron-correlation.html">
+Electron Correlation
+</a>
+
+<a class="btn secondary" href="quantum-chemistry.html">
+Quantum Computing for Chemists
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<footer class="site-footer">
+
+<div class="container">
+
+<p>
+<strong>Quantum Chemistry Lab</strong>
+</p>
+
+<p>
+Prof. Nambury Surendra Babu · Professor of Chemistry ·
+University of Dodoma, Tanzania
+</p>
+
+</div>
+
+</footer>
+
+
+</body>
+
+</html>
