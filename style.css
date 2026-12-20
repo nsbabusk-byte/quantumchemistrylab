@@ -65,3 +65,12 @@
 .hero-card span {
     display: inline;
 }
+.workflow div {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.workflow span {
+  color: #14a3a3;
+  font-weight: 700;
+}
