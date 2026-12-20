@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>qEOM Tutorial | Quantum Chemistry Lab</title>
+<title>qEOM | Quantum Chemistry Lab</title>
 
 <meta name="description"
-content="Quantum Equation-of-Motion methods for excited-state molecular electronic structure using quantum computing.">
+content="Quantum Equation-of-Motion methods for calculating molecular excited states using quantum computing.">
 
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,20 +18,26 @@ content="Quantum Equation-of-Motion methods for excited-state molecular electron
 <header class="site-header">
 <div class="container nav">
 
-<a href="index.html" class="brand">
-<div class="brand-mark">QCL</div>
+<a class="brand" href="index.html">
+<span class="brand-photo">
+<img src="photo1.jpeg" alt="Prof. Nambury Surendra Babu">
+</span>
+
 <div>
 <strong>Quantum Chemistry Lab</strong>
-<span>Quantum Computing • Computational Chemistry • Materials Science</span>
+<small>Quantum Computing • Computational Chemistry • Materials Science</small>
 </div>
 </a>
 
 <nav>
 <a href="index.html">Home</a>
+<a href="research.html">Research</a>
 <a href="quantum-chemistry.html">Quantum Computing</a>
 <a href="tutorials.html">Tutorials</a>
 <a href="publications.html">Publications</a>
 <a href="teaching.html">Teaching</a>
+<a href="cv.html">CV</a>
+<a href="contact.html">Contact</a>
 </nav>
 
 </div>
@@ -39,395 +46,630 @@ content="Quantum Equation-of-Motion methods for excited-state molecular electron
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero">
 <div class="container">
 
-<div class="eyebrow">05 — EXCITED-STATE METHODS</div>
+<p class="eyebrow">
+QUANTUM COMPUTING • EXCITED STATES
+</p>
 
-<h1>Quantum Equation-of-Motion<br>
-<span>qEOM for Chemistry.</span></h1>
+<h1>
+Quantum Equation<br>
+<em>of Motion.</em>
+</h1>
 
-<p>
-A practical introduction to calculating molecular excited states
-and excitation energies using quantum equation-of-motion methods.
+<p class="lead">
+A quantum-computing framework for calculating molecular excitation
+energies and excited electronic states from a correlated ground state.
 </p>
 
 </div>
 </section>
 
 
-<section class="container content">
+<!-- 01 -->
 
-<h2>Why study excited states?</h2>
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">
+01 — WHY EXCITED STATES?
+</p>
+
+<h2>
+Why Are Excited States Important?
+</h2>
 
 <p>
-Ground-state calculations provide important information about the
-lowest-energy electronic configuration of a molecule. However,
-many chemical and materials processes involve electronically
-excited states.
+Many important chemical and materials properties depend on electronically
+excited states rather than only on the ground-state energy.
 </p>
 
 <p>
-Examples include absorption of light, fluorescence, photochemistry,
-charge transfer, exciton formation and photovoltaic energy conversion.
+Excitation energies are central to understanding absorption spectra,
+photoluminescence, charge transfer, photosynthesis, photochemistry and
+organic photovoltaic materials.
 </p>
 
+<div class="cards">
 
-<div class="highlight">
-
-<strong>Key idea:</strong>
-
+<div class="card">
+<h3>Absorption</h3>
 <p>
-VQE is primarily used to determine the molecular ground state.
-qEOM extends the quantum-computing workflow to investigate
-excited electronic states.
+Electronic excitation energies determine the wavelengths of light
+absorbed by molecules and materials.
 </p>
+</div>
+
+<div class="card">
+<h3>Photochemistry</h3>
+<p>
+Excited electronic states control many light-driven chemical reactions
+and molecular processes.
+</p>
+</div>
+
+<div class="card">
+<h3>Photovoltaics</h3>
+<p>
+Excited states and charge-transfer states are important for understanding
+donor–acceptor organic solar-cell materials.
+</p>
+</div>
 
 </div>
 
+</div>
+</section>
 
-<h2>Ground state and excited states</h2>
 
-<p>
-For a molecular Hamiltonian
-<em>H</em>, the electronic Schrödinger equation is
+<!-- 02 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">
+02 — FROM GROUND STATE TO EXCITED STATES
 </p>
 
-<div class="equation">
-H |Ψ<sub>k</sub>⟩ = E<sub>k</sub> |Ψ<sub>k</sub>⟩
+<h2>
+Why VQE Alone Is Not Enough
+</h2>
+
+<p>
+The Variational Quantum Eigensolver (VQE) is primarily designed to
+estimate the ground-state energy of a molecular Hamiltonian.
+</p>
+
+<p>
+However, chemistry often requires information about excited states.
+Examples include excitation energies, electronic transitions and
+optical properties.
+</p>
+
+<p>
+Quantum Equation-of-Motion methods provide a route from a computed
+ground state toward excited-state information.
+</p>
+
+<div class="formula">
+H |Ψ<sub>0</sub>⟩ = E<sub>0</sub> |Ψ<sub>0</sub>⟩
 </div>
 
 <p>
-where <em>E<sub>0</sub></em> corresponds to the ground-state energy
-and <em>E<sub>k</sub></em> represents an excited-state energy.
+The ground-state wavefunction |Ψ<sub>0</sub>⟩ provides the reference
+state from which excited states can be constructed.
 </p>
+
+</div>
+</section>
+
+
+<!-- 03 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">
+03 — EQUATION-OF-MOTION IDEA
+</p>
+
+<h2>
+The Equation-of-Motion Approach
+</h2>
 
 <p>
-The excitation energy from the ground state to an excited state is
+The basic idea of Equation-of-Motion (EOM) methods is to generate
+excited states by applying excitation operators to a reference
+ground state.
 </p>
 
-<div class="equation">
-ΔE<sub>0k</sub> = E<sub>k</sub> − E<sub>0</sub>
+<div class="formula">
+|Ψ<sub>k</sub>⟩ = R<sub>k</sub> |Ψ<sub>0</sub>⟩
 </div>
 
 <p>
-These excitation energies are directly relevant to electronic
-spectroscopy and optical properties.
-</p>
-
-
-<h2>What is qEOM?</h2>
-
-<p>
-The quantum Equation-of-Motion approach determines excited states
-by applying excitation operators to a previously optimized
-ground-state wavefunction.
+Here, R<sub>k</sub> is an excitation operator and |Ψ<sub>0</sub>⟩
+is the ground-state wavefunction.
 </p>
 
 <p>
-Conceptually, the excited state can be written as
+The excitation energies can then be obtained from an eigenvalue
+problem involving the Hamiltonian and the excitation operators.
 </p>
 
-<div class="equation">
-|Ψ<sub>k</sub>⟩ ≈ R<sub>k</sub> |Ψ<sub>0</sub>⟩
+</div>
+</section>
+
+
+<!-- 04 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">
+04 — QUANTUM EQUATION-OF-MOTION
+</p>
+
+<h2>
+Quantum Equation-of-Motion Methods
+</h2>
+
+<p>
+In quantum computing, the required matrix elements and expectation
+values can be evaluated using quantum circuits.
+</p>
+
+<p>
+The quantum computer is therefore used to obtain information about
+the molecular electronic structure, while classical numerical
+procedures solve the resulting reduced eigenvalue problem.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Ground State</h3>
+<p>
+First obtain an approximate molecular ground state using VQE or
+another quantum ground-state method.
+</p>
+</div>
+
+<div class="card">
+<h3>Excitation Operators</h3>
+<p>
+Construct operators that describe possible electronic excitations
+from the ground-state reference.
+</p>
+</div>
+
+<div class="card">
+<h3>Excitation Energies</h3>
+<p>
+Evaluate the required quantum expectation values and solve the
+resulting EOM eigenvalue problem.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- 05 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">
+05 — MATHEMATICAL FORMULATION
+</p>
+
+<h2>
+The qEOM Eigenvalue Problem
+</h2>
+
+<p>
+A simplified representation of the qEOM problem can be written as
+a generalized eigenvalue equation:
+</p>
+
+<div class="formula">
+HC = SCΩ
 </div>
 
 <p>
-where |Ψ<sub>0</sub>⟩ is the ground-state wavefunction and
-R<sub>k</sub> is an excitation operator.
+where H represents the Hamiltonian matrix, S represents the overlap
+matrix, C contains the eigenvectors and Ω contains the excitation
+energies.
 </p>
 
+<p>
+The exact formulation depends on the choice of excitation operators,
+reference state and approximations used in the qEOM implementation.
+</p>
 
-<h2>VQE → qEOM workflow</h2>
+</div>
+</section>
+
+
+<!-- 06 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">
+06 — EXCITATION OPERATORS
+</p>
+
+<h2>
+Electronic Excitations
+</h2>
+
+<p>
+In molecular electronic-structure theory, excitation operators can
+describe transitions from occupied molecular orbitals to virtual
+molecular orbitals.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Single Excitations</h3>
+<p>
+An electron is promoted from an occupied orbital to a virtual orbital.
+</p>
+</div>
+
+<div class="card">
+<h3>Double Excitations</h3>
+<p>
+Two electrons are simultaneously promoted to virtual orbitals.
+</p>
+</div>
+
+<div class="card">
+<h3>Higher Excitations</h3>
+<p>
+More complex excitation operators can be introduced when required
+by the electronic structure of the molecular system.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- 07 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">
+07 — VQE + qEOM
+</p>
+
+<h2>
+Combining VQE with qEOM
+</h2>
 
 <div class="workflow">
 
-<div class="workflow-step">
-<strong>01</strong>
-<span>Molecular geometry</span>
-</div>
-
-<div class="workflow-step">
-<strong>02</strong>
-<span>Hartree–Fock / DFT</span>
-</div>
-
-<div class="workflow-step">
-<strong>03</strong>
-<span>Active-space selection</span>
-</div>
-
-<div class="workflow-step">
-<strong>04</strong>
-<span>Fermionic Hamiltonian</span>
-</div>
-
-<div class="workflow-step">
-<strong>05</strong>
-<span>Qubit mapping</span>
-</div>
-
-<div class="workflow-step">
-<strong>06</strong>
-<span>VQE ground state</span>
-</div>
-
-<div class="workflow-step">
-<strong>07</strong>
-<span>qEOM excited states</span>
-</div>
-
-<div class="workflow-step">
-<strong>08</strong>
-<span>Excitation energies</span>
-</div>
+<div>Molecular Hamiltonian</div>
+<span>→</span>
+<div>VQE</div>
+<span>→</span>
+<div>Ground State</div>
+<span>→</span>
+<div>qEOM</div>
 
 </div>
 
+<div class="workflow">
 
-<h2>qEOM in molecular electronic structure</h2>
+<div>Excitation Operators</div>
+<span>→</span>
+<div>Quantum Measurements</div>
+<span>→</span>
+<div>EOM Matrix</div>
+<span>→</span>
+<div>Excitation Energies</div>
 
-<p>
-A typical quantum-chemistry workflow begins with a classical
-electronic-structure calculation. The molecular Hamiltonian is
-then transformed into a qubit Hamiltonian.
-</p>
-
-<p>
-VQE is used to obtain an approximation to the ground-state
-wavefunction. qEOM subsequently probes the response of this
-state to excitation operators.
-</p>
-
-<div class="highlight">
-
-<strong>Classical chemistry → quantum chemistry</strong>
-
-<p>
-Geometry → HF/DFT → Active Space → Hamiltonian →
-Qubit Mapping → VQE → qEOM → Excitation Energies
-</p>
-
-</div>
-
-
-<h2>Excitation operators</h2>
-
-<p>
-In electronic-structure calculations, excitation operators can
-describe transitions such as
-</p>
-
-<ul>
-<li>occupied orbital → virtual orbital</li>
-<li>single excitations</li>
-<li>double excitations</li>
-<li>spin-conserving electronic excitations</li>
-</ul>
-
-<p>
-The quality of the excited-state description depends strongly on
-the selected active space and excitation manifold.
-</p>
-
-
-<h2>Excitation energies</h2>
-
-<p>
-Once the excited-state energies are obtained, excitation energies
-can be calculated as
-</p>
-
-<div class="equation">
-ΔE<sub>0k</sub> = E<sub>k</sub> − E<sub>0</sub>
 </div>
 
 <p>
-Conversion from Hartree to electron volts is commonly performed
-using
+This hybrid workflow allows the ground-state problem and excited-state
+problem to be treated as connected stages of a quantum-computing
+electronic-structure calculation.
 </p>
 
-<div class="equation">
-1 Hartree ≈ 27.2114 eV
+</div>
+</section>
+
+
+<!-- 08 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">
+08 — COMPARISON
+</p>
+
+<h2>
+VQE, qEOM and QSE
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>VQE</h3>
+<p>
+Primarily used to estimate the ground-state energy of a molecular
+Hamiltonian using a parameterized quantum circuit.
+</p>
 </div>
 
+<div class="card">
+<h3>qEOM</h3>
+<p>
+Uses a quantum-computed ground state and excitation operators to
+calculate excited-state energies.
+</p>
+</div>
 
-<h2>Connection with optical properties</h2>
+<div class="card">
+<h3>QSE</h3>
+<p>
+Quantum Subspace Expansion constructs a subspace around a reference
+state and can provide information about excited states and errors.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- 09 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">
+09 — PHOTOVOLTAIC APPLICATIONS
+</p>
+
+<h2>
+qEOM for Organic Photovoltaic Materials
+</h2>
 
 <p>
-Excitation energies are fundamental quantities for understanding
-the interaction of molecules with electromagnetic radiation.
+Excited-state calculations are particularly important for donor–acceptor
+organic photovoltaic molecules because optical excitation and charge
+transfer are closely related to their electronic structure.
 </p>
 
-<ul>
-<li>UV–visible absorption</li>
-<li>Electronic transitions</li>
-<li>Fluorescence</li>
-<li>Photochemical processes</li>
-<li>Charge-transfer excitations</li>
-<li>Organic photovoltaic materials</li>
-</ul>
+<div class="cards">
+
+<div class="card">
+<h3>Excitation Energies</h3>
+<p>
+Calculate low-lying excited-state energies relevant to optical absorption.
+</p>
+</div>
+
+<div class="card">
+<h3>Charge Transfer</h3>
+<p>
+Study electronic transitions between donor and acceptor regions of
+molecular systems.
+</p>
+</div>
+
+<div class="card">
+<h3>Photovoltaic Design</h3>
+<p>
+Use electronic-structure information to support the design and
+screening of new donor–acceptor materials.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
 
 
-<h2>qEOM and photovoltaic materials</h2>
+<!-- 10 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">
+10 — PRACTICAL WORKFLOW
+</p>
+
+<h2>
+Molecular Excited-State Workflow
+</h2>
+
+<div class="workflow">
+
+<div>Molecular Geometry</div>
+<span>→</span>
+<div>HF / DFT</div>
+<span>→</span>
+<div>Active Space</div>
+<span>→</span>
+<div>Hamiltonian</div>
+
+</div>
+
+<div class="workflow">
+
+<div>Qubit Mapping</div>
+<span>→</span>
+<div>VQE</div>
+<span>→</span>
+<div>qEOM</div>
+<span>→</span>
+<div>Excitation Energies</div>
+
+</div>
 
 <p>
-For donor–acceptor organic photovoltaic molecules, excited-state
-properties are particularly important because photoinduced
-electron transfer and charge separation determine the initial
-steps of photovoltaic operation.
+The complete workflow connects classical computational chemistry,
+quantum Hamiltonian construction, quantum ground-state calculations
+and excited-state quantum algorithms.
+</p>
+
+</div>
+</section>
+
+
+<!-- 11 -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">
+11 — PRACTICAL SOFTWARE
+</p>
+
+<h2>
+Tools for qEOM Research
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>PySCF</h3>
+<p>
+Hartree–Fock, DFT, molecular orbitals and classical electronic-structure
+calculations.
+</p>
+</div>
+
+<div class="card">
+<h3>Qiskit Nature</h3>
+<p>
+Molecular electronic-structure problems, active spaces, fermionic
+Hamiltonians and quantum mappings.
+</p>
+</div>
+
+<div class="card">
+<h3>Qiskit Algorithms</h3>
+<p>
+VQE and quantum algorithms used in hybrid quantum–classical workflows.
+</p>
+</div>
+
+<div class="card">
+<h3>PennyLane</h3>
+<p>
+Differentiable quantum circuits and quantum machine-learning workflows
+for chemistry.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- 12 -->
+
+<section class="section alt">
+
+<div class="container">
+
+<p class="eyebrow">
+12 — RESEARCH DIRECTION
+</p>
+
+<h2>
+Towards Quantum Excited-State Chemistry
+</h2>
+
+<p>
+The development of reliable quantum algorithms for excited states is
+an important step toward practical quantum chemistry.
 </p>
 
 <p>
-A quantum-computing workflow based on VQE and qEOM can therefore
-be investigated for molecular systems relevant to organic solar
-cells.
+Our research direction focuses on connecting established computational
+quantum chemistry with VQE, qEOM, EOM-VQE, QSE and adaptive quantum
+algorithms for molecular electronic structure and photovoltaic materials.
 </p>
 
+<div class="formula">
+Ground State → Excited States → Electronic Properties → Materials Design
+</div>
 
-<div class="highlight">
+</div>
+</section>
 
-<strong>Research direction</strong>
 
-<p>
-Ground-state electronic structure → excited states →
-electronic transitions → charge-transfer character →
-photovoltaic applications.
+<!-- LEARNING PATHWAY -->
+
+<section class="section">
+
+<div class="container">
+
+<p class="eyebrow">
+LEARNING PATHWAY
 </p>
 
-</div>
+<h2>
+From VQE to Excited-State Quantum Chemistry
+</h2>
 
-
-<h2>qEOM compared with VQE</h2>
-
-<table>
-<thead>
-<tr>
-<th>Method</th>
-<th>Main purpose</th>
-<th>Typical output</th>
-</tr>
-</thead>
-
-<tbody>
-
-<tr>
-<td>VQE</td>
-<td>Ground-state optimization</td>
-<td>Ground-state energy</td>
-</tr>
-
-<tr>
-<td>qEOM</td>
-<td>Excited-state calculation</td>
-<td>Excitation energies</td>
-</tr>
-
-<tr>
-<td>QSE</td>
-<td>Subspace-based excited-state analysis</td>
-<td>Excited-state energies</td>
-</tr>
-
-<tr>
-<td>ADAPT-VQE</td>
-<td>Adaptive ground-state ansatz</td>
-<td>Optimized energy</td>
-</tr>
-
-</tbody>
-</table>
-
-
-<h2>Software environment</h2>
-
-<p>
-The tutorial framework can be implemented using modern quantum
-chemistry and quantum-computing tools.
+<p class="lead">
+Hartree–Fock → Electron Correlation → Second Quantization →
+Fermion-to-Qubit Mapping → VQE → qEOM → QSE → ADAPT-VQE
 </p>
 
-<div class="software-grid">
-
-<div>
-<strong>PySCF</strong>
-<span>Classical electronic structure</span>
-</div>
-
-<div>
-<strong>Qiskit Nature</strong>
-<span>Molecular Hamiltonians and mappings</span>
-</div>
-
-<div>
-<strong>Qiskit Algorithms</strong>
-<span>VQE and quantum algorithms</span>
-</div>
-
-<div>
-<strong>PennyLane</strong>
-<span>Quantum chemistry and differentiable workflows</span>
-</div>
+<a class="btn primary" href="quantum-chemistry.html">
+Back to Quantum Chemistry
+</a>
 
 </div>
-
-
-<h2>Learning sequence</h2>
-
-<ol>
-<li>Quantum mechanics fundamentals</li>
-<li>Hartree–Fock theory</li>
-<li>Second quantization</li>
-<li>Molecular Hamiltonians</li>
-<li>Fermion-to-qubit mappings</li>
-<li>VQE</li>
-<li>qEOM</li>
-<li>Excited-state properties</li>
-<li>Applications to molecular materials</li>
-</ol>
-
-
-<h2>From molecular structure to excited states</h2>
-
-<div class="highlight">
-
-<p>
-<strong>Molecule</strong>
-→ Geometry
-→ HF/DFT
-→ Active Space
-→ Hamiltonian
-→ Qubit Mapping
-→ VQE
-→ qEOM
-→ Excitation Energies
-→ Optical Properties
-</p>
-
-</div>
-
-
-<h2>Next tutorial</h2>
-
-<p>
-The next stage is to examine more advanced excited-state and
-subspace methods, including Quantum Subspace Expansion (QSE),
-EOM-VQE and related approaches.
-</p>
-
 </section>
 
 </main>
 
 
 <footer>
+
 <div class="container">
+
 <p>
-Quantum Chemistry Lab — Prof. Nambury Surendra Babu
+© Quantum Chemistry Lab — Prof. Nambury Surendra Babu
 </p>
-<p>
-Quantum Computing • Computational Chemistry • Materials Science
-</p>
+
 </div>
+
 </footer>
 
 </body>
